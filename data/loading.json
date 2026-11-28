@@ -1,9 +1,8 @@
 {
-  "enabled": "no",
+  "enabled": "yes",
   "imageOnly": "no",
   "backgroundImageUrl": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/file-0000000004fc8211ba1a4d9e3-mx0mfuip.webp",
   "backgroundFit": "cover",
-  "title": "SPRtix",
   "backgroundColor": "#000000",
   "titleColor": "#a8a8a8",
   "subtitleColor": "#ffffff",
@@ -11,7 +10,5 @@
   "animation": "fade",
   "showProgress": "no",
   "minDurationMs": 1200,
-  "maxDurationMs": 9000,
-  "logoUrl": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/257149141-1791482725315643-rem-mwrndbob.png",
-  "subtitle": "Happy New year 2027"
+  "maxDurationMs": 9000
 }
