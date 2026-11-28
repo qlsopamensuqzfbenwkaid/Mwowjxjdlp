@@ -1,14 +1,14 @@
 {
-  "enabled": "no",
+  "enabled": "yes",
   "title": "SPRtix",
   "backgroundColor": "#000000",
   "titleColor": "#a8a8a8",
   "subtitleColor": "#ffffff",
-  "accentColor": "#ff00ff",
-  "animation": "rotate",
+  "accentColor": "#ffffff",
+  "animation": "fade",
   "showProgress": "yes",
   "minDurationMs": 1200,
-  "maxDurationMs": 3000,
+  "maxDurationMs": 9000,
   "logoUrl": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/257149141-1791482725315643-rem-mwrndbob.png",
-  "subtitle": "Live Channels And Movies"
+  "subtitle": "Happy New year 2027"
 }
