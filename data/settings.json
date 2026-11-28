@@ -6,5 +6,6 @@
   "matchApiEnabled": "yes",
   "matchApiRefresh": 20,
   "matchApiUrls": "https://api.cricapi.com/v1/matches?apikey={{KEY}}&offset=0",
-  "updateUrl": "https://github.com/qlsopamensuqzfbenwkaid/sprtix-releases/releases/download/v4.9.3-build18-1/SPRtix.apk"
+  "updateUrl": "https://github.com/qlsopamensuqzfbenwkaid/sprtix-releases/releases/download/v4.9.3-build18-1/SPRtix.apk",
+  "email": "sprtixliveapp@gmail.com"
 }
