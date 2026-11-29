@@ -10,7 +10,5 @@
   "animation": "fade",
   "showProgress": "no",
   "minDurationMs": 1200,
-  "maxDurationMs": 9000,
-  "title": "SPRtix",
-  "subtitle": "Live TV & Sports"
+  "maxDurationMs": 9000
 }
