@@ -1,13 +1,17 @@
 name: Update match API
 on:
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      test_notification:
+        description: 'Send a test notification to the app (true / false)'
+        default: 'false'
 permissions:
   contents: write
 concurrency:
   group: match-api
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -20,8 +24,15 @@ jobs:
         run: node scripts/fetch_matches.js
         env:
           MATCH_API_KEY: ${{ secrets.MATCH_API_KEY }}
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          TEST_NOTIFY: ${{ github.event.inputs.test_notification }}
       - name: Save
         run: |
+          if [ ! -f data/matchApi.json ]; then
+            echo "matchApi.json was not created - see the Fetch matches step"
+            exit 0
+          fi
           git config user.name "match-bot"
           git config user.email "match-bot@users.noreply.github.com"
           git add data/matchApi.json
