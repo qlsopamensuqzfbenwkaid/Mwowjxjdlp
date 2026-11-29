@@ -189,7 +189,7 @@
         .m-team.right { flex-direction: row-reverse; text-align: right; }
         .m-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: contain; flex-shrink: 0; background: transparent; }
         .m-logo.ph { display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; }
-        .m-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+        .m-name { font-size: 13px; font-weight: 500; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; min-width: 0; }
         .m-mid { width: 92px; flex-shrink: 0; text-align: center; }
         .m-time { font-size: 13px; font-weight: 600; }
         .m-time.done { color: #94a3b8; }
@@ -420,14 +420,30 @@ var DATA_BASE = location.hostname.endsWith('github.io')
     ? 'data/'
     : "https://raw.githubusercontent.com/".concat(GH_USER, "/").concat(GH_REPO, "/").concat(GH_BRANCH, "/data/");
 // Converts a JSON array [{id,...}] into an object {id: {...}} so the rest of the code works unchanged
+// Admin Panel "Hide" button sets hidden = true: such items must not reach the app
+function isHiddenItem(it) { return !!it && (it.hidden === true || it.hidden === 'true' || it.hidden === 'yes' || it.hidden === 1); }
 function normalize(data) {
     if (Array.isArray(data)) {
-        var o_1 = {};
-        data.forEach(function (it, i) { if (it)
-            o_1[String(it.id || ('i' + i))] = it; });
+        var o_1 = {}, n = 0;
+        data.forEach(function (it, i) {
+            if (!it || isHiddenItem(it))
+                return;
+            if (typeof it === 'object')
+                it.__o = n++; // position chosen with the Up / Down buttons in the Admin Panel
+            o_1[String(it.id || ('i' + i))] = it;
+        });
         return o_1;
     }
     return data;
+}
+// keys in the Admin Panel order (plain object key order can differ for numeric-looking ids)
+function orderedKeys(obj) {
+    var keys = Object.keys(obj || {});
+    var has = keys.some(function (k) { var it = obj[k]; return it && typeof it === 'object' && it.__o != null; });
+    if (!has)
+        return keys;
+    return keys.map(function (k, i) { var it = obj[k]; return { k: k, o: (it && it.__o != null) ? it.__o : 1e9, i: i }; })
+        .sort(function (a, b) { return (a.o - b.o) || (a.i - b.i); }).map(function (x) { return x.k; });
 }
 var dataLoaders = [];
 // Screens that are not visible at start are loaded a little later so the first screen opens faster
@@ -918,6 +934,7 @@ function hidePlayer() {
     document.getElementById('playerLoading').style.display = 'none';
     stopAllPlayers();
     resetQuality();
+    keepScreenOn(false);
     // Opened from an event's channel list? Go back to that list instead of the Live Event screen.
     if (returnToEventId) {
         var rid = returnToEventId;
@@ -929,6 +946,35 @@ function hidePlayer() {
     }
 }
 var returnToEventId = null;
+
+/* ---------------- KEEP SCREEN ON WHILE A VIDEO IS PLAYING ----------------
+   Tells the Android app (AndroidScreen bridge) to keep the screen awake only while a <video> is really playing.
+   Paused / stopped / player closed -> the phone may sleep normally. */
+var screenAwake = false, screenTimer = null;
+function keepScreenOn(on) {
+    on = !!on;
+    if (on === screenAwake)
+        return;
+    screenAwake = on;
+    try {
+        if (window.AndroidScreen && typeof window.AndroidScreen.setKeepScreenOn === 'function')
+            window.AndroidScreen.setKeepScreenOn(on);
+    }
+    catch (e) { }
+}
+function syncKeepScreen() {
+    clearTimeout(screenTimer);
+    screenTimer = setTimeout(function () {
+        var playing = false;
+        document.querySelectorAll('video').forEach(function (v) { if (!v.paused && !v.ended)
+            playing = true; });
+        keepScreenOn(playing);
+    }, 300); // small delay: when the player switches engine one video pauses just before the other starts
+}
+['play', 'playing', 'pause', 'ended', 'emptied', 'error', 'waiting'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (e.target && e.target.tagName === 'VIDEO')
+        syncKeepScreen(); }, true);
+});
 
 /* ---------------- QUALITY (HLS via Video.js, DASH via Shaka) ----------------
    The button appears only when the stream really offers 2 or more qualities. */
@@ -1172,6 +1218,7 @@ function fetchDatabaseData() {
             updateTicker();
             try {
                 setupMatchApi();
+                rebuildEvents(); // team-logo list may have changed
             }
             catch (e) {
                 console.warn('[Match API]', e);
@@ -1181,8 +1228,16 @@ function fetchDatabaseData() {
     // Live Events (Admin Panel -> Live Events)
     database.ref('events').on('value', function (snap) {
         var data = snap.val();
-        adminEvents = data ? Object.values(data).map(normalizeEvent) : [];
+        adminEvents = data ? orderedKeys(data).map(function (k, i) { var e = normalizeEvent(data[k]); e.order = i; return e; }) : [];
         eventsLoaded = true;
+        rebuildEvents();
+    });
+    // Admin Panel -> API Matches
+    database.ref('matchEdits').on('value', function (snap) {
+        matchEdits = {};
+        var v = snap.exists() ? snap.val() : null;
+        Object.keys(v || {}).forEach(function (k) { var o = v[k]; if (o && o.matchId)
+            matchEdits[String(o.matchId)] = o; });
         rebuildEvents();
     });
     // Match list / live score published by the GitHub Action (data/matchApi.json)
@@ -1202,7 +1257,7 @@ function fetchDatabaseData() {
             container.innerHTML = emptyMsg('No channels yet.');
             return;
         }
-        Object.keys(data).forEach(function (key) {
+        orderedKeys(data).forEach(function (key) {
             var item = data[key];
             container.appendChild(buildCard('live', key, item, { sub: item.subtitle || '', badge: 'LIVE', icon: 'fa-eye', right: item.views || '1K' }));
         });
@@ -1216,7 +1271,7 @@ function fetchDatabaseData() {
             grid.innerHTML = emptyMsg('No channels yet.');
             return;
         }
-        Object.keys(data).forEach(function (key) {
+        orderedKeys(data).forEach(function (key) {
             var item = data[key];
             grid.appendChild(buildCard('tv', key, item, { sub: item.category || 'LIVE TV', badge: 'HD', icon: 'fa-signal', right: 'Online' }));
         });
@@ -1233,7 +1288,7 @@ function fetchDatabaseData() {
             newsGrid.innerHTML = emptyMsg('No news yet.');
             return;
         }
-        Object.keys(data).forEach(function (key) {
+        orderedKeys(data).forEach(function (key) {
             var item = data[key];
             var o = { sub: item.category || 'NEWS', badge: 'NEWS', badgeStyle: 'background:#00f2fe; color:#030712;', icon: 'fa-broadcast-tower', right: '24/7' };
             homeNews.appendChild(buildCard('news', key, item, o));
@@ -1249,7 +1304,7 @@ function fetchDatabaseData() {
             grid.innerHTML = emptyMsg('Nothing here yet.');
             return;
         }
-        Object.keys(data).forEach(function (key) {
+        orderedKeys(data).forEach(function (key) {
             var item = data[key];
             linkKeys[key] = 1;
             grid.appendChild(buildCard('exp', key, item, { link: true, sub: item.category || 'EXPLORE', badge: 'GO', badgeStyle: 'background:#7000ff;', icon: 'fa-link', right: 'Link' }));
@@ -1265,7 +1320,7 @@ function fetchDatabaseData() {
             grid.innerHTML = emptyMsg('Nothing here yet.');
             return;
         }
-        Object.keys(data).forEach(function (key) {
+        orderedKeys(data).forEach(function (key) {
             var item = data[key];
             linkKeys[key] = 1;
             grid.appendChild(buildCard('ww', key, item, { link: true, sub: item.category || 'WORLDWIDE', badge: 'GO', badgeStyle: 'background:#7000ff;', icon: 'fa-link', right: 'Link' }));
@@ -1456,9 +1511,10 @@ function tickTimers() {
     document.querySelectorAll('.m-timer[data-ms]').forEach(function (el) { el.textContent = fmtDur((now - +el.dataset.ms) / 1000); });
     document.querySelectorAll('.m-starts[data-ms]').forEach(function (el) { el.textContent = startsIn(+el.dataset.ms); });
 }
+function isPlaceholderLogo(u) { return /cricapi\.com\/img\/|icon512/i.test(String(u || '')); } // the generic "Cricket Data" picture
 function logoHTML(t, cls) {
-    var init = esc(initialsOf(t.name)), col = hashColor(t.name || '?');
-    if (t.logo)
+    var init = esc(t.short ? String(t.short).toUpperCase().slice(0, 3) : initialsOf(t.name)), col = hashColor(t.name || '?');
+    if (t.logo && !isPlaceholderLogo(t.logo))
         return "<img class=\"m-logo ".concat(cls || '', "\" src=\"").concat(esc(t.logo), "\" alt=\"\" loading=\"lazy\" data-i=\"").concat(init, "\" data-c=\"").concat(col, "\">");
     return "<div class=\"m-logo ph\" style=\"background:".concat(col, "\">").concat(init, "</div>");
 }
@@ -1518,9 +1574,18 @@ function renderMatches() {
     // list
     var order = { live: 0, upcoming: 1, finished: 2 };
     var t = function (x) { return isNaN(x.e.startMs) ? Infinity : x.e.startMs; };
+    var manualSort = String((globalSettings && globalSettings.eventSort) || 'manual') !== 'time';
     var list = inSport.filter(function (x) { return statusFilter === 'all' || x.st === statusFilter; }).sort(function (a, b) {
         if (order[a.st] !== order[b.st])
             return order[a.st] - order[b.st];
+        if (manualSort) {
+            // matches added in the Admin Panel come first, in the order of the Up / Down buttons; API matches follow by time
+            var ah = a.e.order != null, bh = b.e.order != null;
+            if (ah && bh && a.e.order !== b.e.order)
+                return a.e.order - b.e.order;
+            if (ah !== bh)
+                return ah ? -1 : 1;
+        }
         return a.st === 'finished' ? (t(b) === Infinity ? 0 : t(b)) - (t(a) === Infinity ? 0 : t(a)) : t(a) - t(b);
     });
     var box = document.getElementById('matchList');
@@ -1572,7 +1637,7 @@ function mkApiEvent(o) {
     var e = {
         id: 'api_' + o.id, sport: cleanText(o.sport || 'other').toLowerCase(),
         league: cleanText(o.league), leagueLogo: o.leagueLogo || '',
-        t1: { name: fixTeamName(o.n1) || 'TBA', logo: o.l1 || '' }, t2: { name: fixTeamName(o.n2) || 'TBA', logo: o.l2 || '' },
+        t1: { name: fixTeamName(o.n1) || 'TBA', logo: isPlaceholderLogo(o.l1) ? '' : (o.l1 || ''), short: cleanText(o.sh1).slice(0, 4) }, t2: { name: fixTeamName(o.n2) || 'TBA', logo: isPlaceholderLogo(o.l2) ? '' : (o.l2 || ''), short: cleanText(o.sh2).slice(0, 4) },
         startMs: o.startMs, durMs: o.durMs || 6 * 3600000, manual: o.state || 'upcoming', hot: false, channels: [], api: true,
         score1: o.s1 || '', score2: o.s2 || '', note: cleanText(o.note)
     };
@@ -1619,7 +1684,7 @@ function parseCricApi(j) {
         var type = String(m.matchType || '').toLowerCase();
         var state = m.matchEnded ? 'finished' : (m.matchStarted ? 'live' : 'upcoming');
         return mkApiEvent({
-            id: m.id, sport: 'cricket', n1: n1, n2: n2, l1: l1, l2: l2,
+            id: m.id, sport: 'cricket', n1: n1, n2: n2, l1: l1, l2: l2, sh1: sh1, sh2: sh2,
             league: (c > -1 ? nm.slice(c + 1) : '') || String(m.matchType || '').toUpperCase(),
             startMs: apiTime(m.dateTimeGMT || m.date), state: state,
             durMs: type === 'test' ? 120 * 3600000 : (type === 'odi' ? 9 * 3600000 : 4.5 * 3600000),
@@ -1699,12 +1764,80 @@ function fetchApiJson(spec) {
         return fetch(proxy + (proxy.indexOf('?') > -1 ? '&' : '?') + 'url=' + encodeURIComponent(url) + (hasH ? '&h=' + encodeURIComponent(JSON.stringify(headers)) : '')).then(asJson);
     });
 }
-function revive(list) { return (list || []).map(function (e) { e.startMs = e.startMs == null ? NaN : e.startMs; e.channels = []; return e; }); }
+function revive(list) { return (list || []).map(function (e) { e.startMs = e.startMs == null ? NaN : e.startMs; e.channels = Array.isArray(e.channels) ? e.channels : []; return e; }); }
 function pairKey(e) { var n = function (x) { return String(x).toLowerCase().replace(/[^a-z0-9]/g, ''); }; return [n(e.t1.name), n(e.t2.name)].sort().join('|'); }
+/* ---- team logos for API matches: Admin "Team logos" list > real logo from the API > country flag > name badge ---- */
+var FLAG_CODES = { india: 'in', pakistan: 'pk', 'sri lanka': 'lk', bangladesh: 'bd', australia: 'au', england: 'gb-eng', scotland: 'gb-sct', 'south africa': 'za',
+    'new zealand': 'nz', afghanistan: 'af', zimbabwe: 'zw', ireland: 'ie', nepal: 'np', uae: 'ae', 'united arab emirates': 'ae', usa: 'us', 'united states': 'us',
+    'united states of america': 'us', netherlands: 'nl', oman: 'om', namibia: 'na', canada: 'ca', kenya: 'ke', uganda: 'ug', 'papua new guinea': 'pg', 'hong kong': 'hk',
+    singapore: 'sg', malaysia: 'my', italy: 'it', germany: 'de', denmark: 'dk', jersey: 'je', guernsey: 'gg', 'saudi arabia': 'sa', qatar: 'qa', kuwait: 'kw', bahrain: 'bh',
+    myanmar: 'mm', thailand: 'th', japan: 'jp', china: 'cn', tanzania: 'tz', nigeria: 'ng', ghana: 'gh', malawi: 'mw', rwanda: 'rw', botswana: 'bw', mozambique: 'mz',
+    zambia: 'zm', 'sierra leone': 'sl', 'cayman islands': 'ky', bermuda: 'bm', argentina: 'ar', brazil: 'br', chile: 'cl', peru: 'pe', mexico: 'mx', 'costa rica': 'cr',
+    panama: 'pa', spain: 'es', france: 'fr', portugal: 'pt', belgium: 'be', austria: 'at', switzerland: 'ch', sweden: 'se', norway: 'no', finland: 'fi', romania: 'ro',
+    bulgaria: 'bg', serbia: 'rs', greece: 'gr', turkey: 'tr', cyprus: 'cy', malta: 'mt', gibraltar: 'gi', israel: 'il', 'czech republic': 'cz', hungary: 'hu',
+    'isle of man': 'im', estonia: 'ee', latvia: 'lv', lithuania: 'lt', croatia: 'hr', luxembourg: 'lu', maldives: 'mv', bhutan: 'bt', indonesia: 'id', philippines: 'ph',
+    vietnam: 'vn', cambodia: 'kh', 'south korea': 'kr', iran: 'ir', 'saudi': 'sa', egypt: 'eg', morocco: 'ma', lesotho: 'ls', eswatini: 'sz', seychelles: 'sc' };
+function nameKey(n) { return String(n || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function flagFor(name) {
+    var b = cleanText(String(name || '').toLowerCase().replace(/\b(women'?s?|woman|men'?s?|u-?\d+|under[\s-]?\d+|emerging|academy|xi|a)\b/g, ' ').replace(/[^a-z ]/g, ' '));
+    return FLAG_CODES[b] ? 'https://flagcdn.com/w80/' + FLAG_CODES[b] + '.png' : '';
+}
+function adminLogoMap() {
+    var m = {};
+    String((globalSettings && globalSettings.matchTeamLogos) || '').split(/\r?\n/).forEach(function (l) {
+        var i = l.indexOf('|');
+        if (i > 0 && /^https?:\/\//i.test(l.slice(i + 1).trim()))
+            m[nameKey(l.slice(0, i))] = l.slice(i + 1).trim();
+    });
+    return m;
+}
+// Admin Panel -> API Matches (data/matchEdits.json): change / hide a match that came from the API
+var matchEdits = {};
+function applyEdit(a0, logos) {
+    var o = matchEdits[a0.id];
+    if (o && (o.hide === 'yes' || o.hide === true))
+        return null;
+    var e = Object.assign({}, a0, { t1: Object.assign({}, a0.t1), t2: Object.assign({}, a0.t2) });
+    if (o) {
+        if (o.league)
+            e.league = cleanText(o.league);
+        if (o.team1)
+            e.t1.name = cleanText(o.team1);
+        if (o.team2)
+            e.t2.name = cleanText(o.team2);
+        if (o.team1Logo) {
+            e.t1.logo = cleanText(o.team1Logo);
+            e.t1.fixed = true;
+        }
+        if (o.team2Logo) {
+            e.t2.logo = cleanText(o.team2Logo);
+            e.t2.fixed = true;
+        }
+        if (o.start && !isNaN(Date.parse(o.start)))
+            e.startMs = Date.parse(o.start);
+        if (o.status && o.status !== 'auto')
+            e.manual = o.status;
+        e.title = e.t1.name + ' vs ' + e.t2.name;
+        e.search = (e.t1.name + ' ' + e.t2.name + ' ' + e.league + ' ' + e.sport).toLowerCase();
+    }
+    [e.t1, e.t2].forEach(function (t) {
+        if (t.fixed)
+            return;
+        var own = logos[nameKey(t.name)];
+        if (own)
+            t.logo = own;
+        else if (!t.logo || isPlaceholderLogo(t.logo))
+            t.logo = flagFor(t.name);
+    });
+    return e;
+}
 // Admin events + API events -> what the Live Event screen shows
 function rebuildEvents() {
-    var now = Date.now(), out = adminEvents.slice();
-    apiEvents.forEach(function (a) {
+    var now = Date.now(), out = adminEvents.slice(), logos = adminLogoMap();
+    apiEvents.forEach(function (a0) {
+        var a = applyEdit(a0, logos);
+        if (!a)
+            return;
         if (a.manual === 'upcoming' && !isNaN(a.startMs) && a.startMs - now > 10 * 86400000)
             return;
         var key = pairKey(a), dup = null;
@@ -1792,6 +1925,19 @@ function setupMatchApi() {
         loadMatchApis(); }, apiRefreshMs());
 }
 
+// Called by the Android app when the user taps a "match is live" notification: window.openEventFromNotification('api_123')
+window.openEventFromNotification = function (id) {
+    var tries = 0;
+    (function wait() {
+        var e = allEvents.find(function (x) { return x.id === id; });
+        if (e) {
+            switchScreen('home');
+            setTimeout(function () { openEvent(id); }, 250);
+        }
+        else if (tries++ < 40)
+            setTimeout(wait, 500); // data may still be loading after a cold start
+    })();
+};
 function openEvent(id) {
     var e = allEvents.find(function (x) { return x.id === id; });
     if (!e)
