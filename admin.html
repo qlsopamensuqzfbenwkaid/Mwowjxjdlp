@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SPRtix Admin Panel</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
@@ -15,8 +15,24 @@ h1 { font-size: 20px; color: #00f2fe; display: flex; align-items: center; gap: 8
 .card { background: linear-gradient(145deg, #0f172a, #090d16); border: 1px solid rgba(0,242,254,.2); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
 .card h2 { font-size: 13px; color: #00f2fe; margin-bottom: 10px; }
 label { display: block; font-size: 10.5px; color: #94a3b8; margin: 8px 0 3px; }
+select option { background: #0b1220; }
+.result { position: relative; border-radius: 12px; padding: 12px 34px 12px 12px; margin-bottom: 12px; font-size: 11.5px; line-height: 1.5; border: 1px solid; }
+.result.ok { background: #052e1b; border-color: #16a34a; }
+.result.err { background: #33101a; border-color: #ff0055; }
+.result.info { background: #0f1f33; border-color: #00f2fe; }
+.result .x { position: absolute; top: 8px; right: 12px; cursor: pointer; color: #94a3b8; font-size: 14px; }
+.result .l { margin-top: 3px; word-break: break-word; }
+.result a { color: #00f2fe; }
+.chrow { border: 1px solid #1e293b; border-radius: 12px; padding: 10px; margin-top: 8px; background: #0b1220; }
+.chhead { display: flex; gap: 8px; margin-bottom: 6px; }
+.chhead input { flex: 1; }
+details { margin-top: 8px; border: 1px solid #1e293b; border-radius: 8px; padding: 6px 10px 10px; }
+summary { cursor: pointer; font-size: 11px; color: #00f2fe; padding: 4px 0; }
+.modal.center { align-items: center; padding: 20px; }
+.modal.center .sheet { border-radius: 16px; max-width: 420px; }
 input, textarea, select { width: 100%; background: #0b1220; border: 1px solid #1e293b; border-radius: 8px; padding: 9px 11px; color: #fff; font-size: 12.5px; outline: none; }
 input:focus, textarea:focus { border-color: #00f2fe; }
+input[type=color] { height: 38px; padding: 3px; cursor: pointer; }
 textarea { min-height: 64px; resize: vertical; }
 .row { display: flex; gap: 8px; }
 .row > * { flex: 1; }
@@ -57,12 +73,174 @@ textarea { min-height: 64px; resize: vertical; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.err { border-color: #ff0055; }
 .hidden { display: none !important; }
+
+/* ---- naye hisse: warning, loading preview, push ---- */
+.warnbox { background: #33250a; border: 1px solid #f59e0b; color: #fcd34d; border-radius: 8px; padding: 8px 10px; font-size: 11px; margin-top: 10px; line-height: 1.5; }
+.lp-wrap { display: flex; justify-content: center; margin-top: 8px; }
+.lp-phone { position: relative; width: 170px; height: 302px; border: 2px solid #1e293b; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 14px; background-size: cover; background-position: center; }
+.lp-logo { width: 84px; height: 84px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 700; overflow: hidden; border: 2px solid transparent; }
+.lp-logo img { width: 100%; height: 100%; object-fit: contain; }
+.lp-title { font-size: 19px; font-weight: 700; line-height: 1.1; word-break: break-word; }
+.lp-sub { font-size: 10.5px; word-break: break-word; }
+.lp-bar { width: 70%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 10px; }
+.lp-bar i { display: block; height: 100%; width: 40%; border-radius: 4px; animation: lpbar 1.4s infinite ease-in-out; }
+.lp-off { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.78); font-size: 9.5px; padding: 6px; color: #fcd34d; }
+@keyframes lpbar { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
+@keyframes lppulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+@keyframes lpfade { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes lprotate { to { transform: rotate(360deg); } }
+@keyframes lpbounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+.lp-a-pulse { animation: lppulse 1.4s infinite ease-in-out; }
+.lp-a-fade { animation: lpfade 1.6s infinite; }
+.lp-a-rotate { animation: lprotate 2s infinite linear; }
+.lp-a-bounce { animation: lpbounce 1s infinite; }
+@media (prefers-reduced-motion: reduce) { .lp-logo, .lp-bar i { animation: none !important; } }
+.hlink { color: #00f2fe; }
+.connbar { display: flex; align-items: center; gap: 8px; background: #0f172a; border: 1px solid rgba(0,242,254,.2); border-radius: 12px; padding: 8px 10px; margin-bottom: 12px; font-size: 11px; }
+.connbar .txt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #94a3b8; }
+.connbar .txt b { color: #22c55e; }
+.connbar .txt.err b { color: #ff5577; }
+.item.is-hidden { opacity: .55; border-style: dashed; }
+.badge-hid { background: #475569; color: #e2e8f0; font-size: 9px; padding: 1px 7px; border-radius: 8px; margin-left: 6px; font-weight: 600; vertical-align: middle; }
+
+/* ================= NEW DESIGN (Admin CricZ jaisa) ================= */
+:root { --teal:#00778c; --teal2:#0f8fa6; --line:#1f7f93; --card:#1c1c1c; --yel:#f5d90a; }
+* { font-family: 'Rajdhani', 'Segoe UI', sans-serif !important; }
+.fa-solid, .fa-brands, .fa-regular, .fas, .fab { font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands' !important; }
+.fa-brands { font-family: 'Font Awesome 6 Brands' !important; }
+body { background: #000; color: #fff; font-size: 15px; }
+.wrap { padding: 10px 12px 150px; }
+h1 { color: #fff; font-size: 22px; font-weight: 600; margin: 8px 4px 2px; }
+.sub { color: #9a9a9a; font-size: 12px; margin: 0 4px 12px; }
+.card { background: #0d0d0d; border: 1px solid #262626; border-radius: 8px; }
+.card h2 { color: #fff; font-size: 16px; letter-spacing: .3px; }
+label { color: #9a9a9a; font-size: 12px; }
+input, textarea, select { background: #121212; border: 1px solid #4a4a4a; border-radius: 4px; padding: 11px 12px; font-size: 15px; color: #fff; }
+input:focus, textarea:focus, select:focus { border-color: var(--teal2); }
+input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--teal2); padding: 0; }
+select option { background: #1c1c1c; }
+.btn, .btn.primary { background: var(--teal); color: #fff; border-radius: 4px; padding: 11px 14px; font-size: 15px; font-weight: 600; letter-spacing: .8px; box-shadow: 0 2px 3px rgba(0,0,0,.6); }
+.btn.small { padding: 8px 10px; font-size: 14px; }
+.btn.danger { background: #b4233f; }
+.btn:active { filter: brightness(1.3); }
+.hint { color: #7d7d7d; font-size: 12px; }
+.status { font-size: 13px; }
+.connbar { background: #0d0d0d; border: 1px solid #262626; border-radius: 8px; font-size: 13px; }
+
+/* home menu grid */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; overflow: visible; padding: 0 2px; margin: 12px 0 16px; }
+.tab { background: var(--teal); color: #fff; border: 0; border-radius: 4px; padding: 14px 8px; font-size: 16px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-align: center; box-shadow: 0 2px 3px rgba(0,0,0,.6); }
+.tab.active { background: var(--teal); color: #fff; }
+.tab:active { filter: brightness(1.35); }
+.tab .dirty { top: 5px; right: 7px; width: 9px; height: 9px; }
+
+/* sub-screen top bar */
+.topbar { position: sticky; top: 0; z-index: 20; background: #000; display: flex; align-items: center; gap: 10px; padding: 10px 2px; margin-bottom: 6px; }
+.topbar .ttl { flex: 1; text-align: center; font-size: 20px; font-weight: 600; margin-right: 40px; }
+.xbtn { background: none; border: 0; color: #fff; font-size: 26px; width: 40px; height: 40px; cursor: pointer; line-height: 1; }
+body:not(.in-tab) .topbar { display: none; }
+body.in-tab .wrap > h1, body.in-tab .wrap > .sub, body.in-tab #connBar, body.in-tab #importCard { display: none; }
+body:not(.in-tab) #listCard, body:not(.in-tab) #settingsCard, body:not(.in-tab) #pushCard, body:not(.in-tab) #pickerCard { display: none !important; }
+
+/* list screen */
+#listCard { background: none; border: 0; padding: 0; }
+.toolbar { margin-bottom: 4px; }
+.toolbar .btn { display: none; }
+.toolbar input { min-width: 100%; border-color: var(--teal2); border-radius: 22px; padding: 13px 16px; }
+.chk { display: flex; align-items: center; gap: 8px; margin: 6px 4px 10px; font-size: 15px; color: #cfcfcf; }
+.actbar { position: fixed; left: 0; right: 0; bottom: 0; background: #000; padding: 10px 12px; display: none; gap: 12px; z-index: 31; }
+.actbar .btn { flex: 1; }
+body.show-act .actbar { display: flex; }
+body.show-act .savebar { bottom: 64px; }
+.savebar { background: #0d0d0d; border-top: 1px solid var(--line); }
+
+.item { display: block; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 10px 10px; margin-bottom: 12px; overflow: hidden; }
+.item.is-hidden { opacity: .8; border-style: solid; }
+.it-head { display: flex; align-items: center; gap: 8px; }
+.item .thumb { width: 34px; height: 34px; border-radius: 6px; border: 0; background: #111; }
+.item .nm { font-size: 18px; font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .num, .ev .num { color: var(--yel); font-size: 18px; font-weight: 600; }
+.item .sb { font-size: 14px; color: #e4e4e4; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.item .acts .btn { flex: 1; min-width: 64px; }
+.badge-hid { position: absolute; top: 0; right: 0; background: #e11d2a; color: #fff; font-size: 13px; font-weight: 700; padding: 1px 10px; border-radius: 0 0 0 8px; margin: 0; }
+.ribbon { position: absolute; top: 12px; left: -26px; width: 100px; transform: rotate(-45deg); background: #e11d2a; color: #fff; text-align: center; font-size: 12px; font-weight: 700; padding: 1px 0; }
+.ev .pill { margin: 0 auto; width: fit-content; max-width: 72%; background: #000; border-radius: 10px; padding: 1px 10px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev .num { position: absolute; top: 8px; right: 10px; font-size: 14px; }
+.ev .body { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 4px; }
+.ev .team { width: 76px; text-align: center; font-size: 13px; font-weight: 600; }
+.ev .team img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 2px; background: #111; }
+.ev .mid { text-align: center; flex: 1; font-size: 13px; }
+.ev .mid .st { color: #ff4d6d; font-weight: 700; }
+.ev .mid .tm { color: #9ad; font-size: 12px; }
+.ev.is-hidden .num { right: 78px; }
+.item.is-hidden:not(.ev) .it-head .num { margin-right: 66px; }
+
+/* forms / modal = full screen */
+.modal { background: #000; align-items: stretch; }
+.sheet { background: #000; border: 0; border-radius: 0; max-width: none; max-height: none; height: 100%; padding: 0 14px 20px; }
+.mhead { position: sticky; top: 0; z-index: 5; background: #000; display: flex; align-items: center; padding: 10px 0; margin: 0 -2px 6px; }
+.mhead h3 { flex: 1; text-align: center; color: #fff; font-size: 20px; font-weight: 600; margin: 0 40px 0 0; }
+.mfoot { position: sticky; bottom: 0; background: #000; padding: 10px 0 6px; margin-top: 16px; display: flex; gap: 10px; }
+.modal.center { background: rgba(0,0,0,.75); align-items: center; padding: 20px; }
+.modal.center .sheet { height: auto; max-height: 92vh; background: #1c1c1c; border: 1px solid var(--line); border-radius: 12px; padding: 16px; max-width: 420px; }
+.modal.center .sheet h3 { color: #fff; font-size: 18px; }
+.chrow, details { background: #121212; border-color: #333; }
+summary { color: var(--teal2); font-size: 14px; }
+.toast { background: #1c1c1c; border-color: var(--teal2); font-size: 14px; }
+.result { font-size: 13.5px; }
+.preview img { border-color: var(--line); }
+
+/* ---- channels (links) screen ---- */
+.btn.wide { flex-basis: 100% !important; }
+#linksCard { margin-top: 2px; }
+.lk-sum { padding-top: 10px; }
+.actbar2 { position: fixed; left: 0; right: 0; bottom: 0; background: #000; padding: 10px 12px; display: none; gap: 12px; z-index: 31; }
+.actbar2 .btn { flex: 1; }
+body.show-act2 .actbar2 { display: flex; }
+body.show-act2 .savebar { bottom: 64px; }
+body:not(.in-tab) #linksCard { display: none !important; }
+.item .sb.key { color: #bdbdbd; font-size: 13px; }
+.item .sb.fl { color: #9a9a9a; font-size: 12px; }
+.ev .body { cursor: pointer; }
+
+.upl { display: flex; align-items: center; gap: 10px; margin: -2px 0 10px; }
+.upl .btn { flex: 0 0 auto; }
+.upl-st { font-size: 13px; color: #9a9a9a; word-break: break-all; }
+.upl-st.ok { color: #4ade80; } .upl-st.err { color: #f87171; }
+
+/* ---- Match Picker ---- */
+.pk-row { display: flex; gap: 8px; align-items: stretch; }
+.pk-row input { flex: 1; min-width: 0; }
+.pk-item { display: block; border: 1px solid rgba(0,242,254,.35); background: #0f172a; border-radius: 14px; padding: 10px 12px; margin: 0 0 10px; cursor: pointer; }
+.pk-item.added { opacity: .55; }
+.pk-top { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: #e2e8f0; }
+.pk-top span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pk-top b { color: #00d4e6; font-weight: 600; font-size: 11px; white-space: nowrap; }
+.pk-top img { width: 18px; height: 18px; object-fit: contain; }
+.pk-mid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; margin-top: 8px; }
+.pk-team { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; min-width: 0; }
+.pk-team:last-child { flex-direction: row-reverse; text-align: right; }
+.pk-team img, .pk-team i { width: 36px; height: 36px; border-radius: 50%; object-fit: contain; flex: 0 0 auto; background: #1e293b; }
+.pk-team i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 11px; color: #94a3b8; }
+.pk-ck { text-align: center; }
+.pk-ck input { width: 20px; height: 20px; accent-color: #00f2fe; }
+.pk-ck small { display: block; margin-top: 3px; font-size: 10px; padding: 1px 7px; border-radius: 6px; background: #1e293b; color: #cbd5e1; }
+.pk-ck small.live { background: #ef4444; color: #fff; font-weight: 700; }
+.pk-bar { position: sticky; bottom: 0; padding-top: 8px; background: linear-gradient(transparent, #0b1220 30%); }
 </style>
 </head>
 <body>
 <div class="wrap">
-    <h1><i class="fa-solid fa-user-shield"></i> SPRtix Admin Panel</h1>
+    <h1>Admin SPRtix</h1>
     <div class="sub">GitHub ke zariye channels / news / banners add, update, delete karein</div>
+
+    <!-- Connected hone ke baad chhoti si bar (bara Connection card chhup jata hai) -->
+    <div class="connbar hidden" id="connBar">
+        <div class="txt" id="connBarTxt"></div>
+        <button class="btn small" id="btnSyncAll" title="GitHub se sab dobara load"><i class="fa-solid fa-rotate"></i></button>
+        <button class="btn small" id="btnShowConn" title="Connection / token"><i class="fa-solid fa-gear"></i></button>
+    </div>
 
     <!-- CONNECT -->
     <div class="card" id="connectCard">
@@ -83,10 +261,13 @@ textarea { min-height: 64px; resize: vertical; }
             <button class="btn" id="btnLogout"><i class="fa-solid fa-right-from-bracket"></i> Token hatao</button>
         </div>
         <div class="status" id="connStatus"></div>
+        <div class="hint" id="dataLink" style="margin-top:8px;word-break:break-all;"></div>
     </div>
 
     <!-- EDITOR -->
     <div id="editor" class="hidden">
+        <div id="saveResult" class="result hidden"></div>
+        <div class="topbar" id="topbar"><button class="xbtn" id="btnBack" aria-label="Back">&#10005;</button><div class="ttl" id="topTitle"></div></div>
         <div class="tabs" id="tabs"></div>
 
         <div class="card" id="listCard">
@@ -95,22 +276,95 @@ textarea { min-height: 64px; resize: vertical; }
                 <button class="btn primary" id="btnAdd"><i class="fa-solid fa-plus"></i> Add</button>
                 <button class="btn" id="btnReload" title="GitHub se dobara load"><i class="fa-solid fa-rotate"></i></button>
             </div>
+            <label class="chk"><input type="checkbox" id="hidOnly"> Show Hiddens Only</label>
             <div class="hint" id="listHint" style="margin:-2px 0 10px;"></div>
             <div id="list"></div>
         </div>
 
+        <div id="linksCard" class="hidden">
+            <div id="lkEvent"></div>
+            <div class="hint" style="margin:2px 4px 10px;">Is match ke channels (links). Naya link: neeche "Add New Link". Badlaav ke baad "Save to GitHub" dabayein.</div>
+            <div id="lkList"></div>
+        </div>
+
         <div class="card hidden" id="settingsCard">
-            <h2><i class="fa-solid fa-gear"></i> App Settings</h2>
+            <h2 id="singleTitle"><i class="fa-solid fa-gear"></i> App Settings</h2>
             <div id="settingsFields"></div>
+            <div id="loadingPreviewBox" class="hidden">
+                <h2 style="margin-top:16px;"><i class="fa-solid fa-mobile-screen"></i> Live preview</h2>
+                <div class="lp-wrap"><div class="lp-phone" id="lpPhone"></div></div>
+                <div class="hint" style="text-align:center;">Jo likhein ge wahi dikhega. App is screen ko kam az kam "minDurationMs" aur zyada se zyada "maxDurationMs" tak dikhati hai. Naya loading screen app ke <b>agle open</b> par lagta hai.</div>
+            </div>
             <button class="btn" id="btnReloadSettings" style="margin-top:10px;"><i class="fa-solid fa-rotate"></i> GitHub se dobara load</button>
         </div>
 
-        <div class="card">
+        <!-- PUSH (OneSignal) -->
+        <div class="card hidden" id="pickerCard">
+            <h2><i class="fa-solid fa-hand-pointer"></i> Match Picker</h2>
+            <div class="hint" style="margin:-4px 0 8px;">Source chunein, Category par click karein, jo matches Live Events mein chahiye unhe tick karein aur ADD dabayein. Phir "Save to GitHub" dabayein. API key sirf is phone mein yaad rehti hai, GitHub par nahi jati.</div>
+            <label>Source (taiyar link)</label>
+            <select id="pkPreset"></select>
+            <label>API link (headers ho to: link | Header=value)</label>
+            <div class="pk-row"><input id="pkApi" autocomplete="off" placeholder="https://..."><button class="btn primary" id="pkRefresh">REFRESH</button></div>
+            <label>Category</label>
+            <select id="pkSport"></select>
+            <label>Date</label>
+            <input type="date" id="pkDate">
+            <input id="pkSearch" placeholder="Search" style="margin-top:10px;">
+            <div class="status" id="pkStatus"></div>
+            <textarea id="pkRaw" readonly style="display:none;margin-top:8px;height:110px;font-size:11px;"></textarea>
+            <div id="pkList" style="margin-top:10px;"></div>
+            <div class="pk-bar"><button class="btn primary" id="pkAdd" style="width:100%;">ADD</button></div>
+        </div>
+        <div class="card hidden" id="pushCard">
+            <h2><i class="fa-solid fa-bell"></i> OneSignal Push Notification</h2>
+            <div class="hint" style="margin:-4px 0 6px;">OneSignal App ID: <span id="pushAppId" style="color:#cbd5e1;word-break:break-all;"></span></div>
+            <label>Title *</label>
+            <input id="pushTitle" maxlength="120" placeholder="Jaise: Match shuru hone wala hai">
+            <label>Message *</label>
+            <textarea id="pushMsg" maxlength="500" placeholder="Notification ka message..."></textarea>
+            <label>Open URL (optional, na likha to sirf app khule gi)</label>
+            <input id="pushUrl" placeholder="https://...">
+            <label>Badi image ka link (optional)</label>
+            <input id="pushImg" placeholder="https://....jpg">
+            <div class="upl"><button type="button" class="btn small" data-upl="1"><i class="fa-solid fa-image"></i> Image upload karein</button><span class="upl-st"></span></div>
+            <div style="margin-top:12px;"><button class="btn primary" id="btnPush"><i class="fa-solid fa-paper-plane"></i> Send Push</button></div>
+            <div class="status" id="pushStatus"></div>
+            <div class="warnbox">OneSignal REST API key sirf GitHub Secret <b>ONESIGNAL_REST_API_KEY</b> me rehti hai, kabhi is page ya kisi JSON me nahi. Ye push repo ki <b>send-push.yml</b> workflow se jata hai. Token ko <b>Actions: Read and write</b> permission chahiye.</div>
+            <h2 style="margin-top:16px;">Pichle push</h2>
+            <div id="pushHist"></div>
+        </div>
+
+        <div class="card" id="importCard">
             <h2><i class="fa-solid fa-cloud-arrow-down"></i> Purana data Firebase se import</h2>
             <label>Firebase Database URL</label>
             <input id="fbUrl" value="https://sprtixweb-default-rtdb.firebaseio.com">
             <div class="hint">Sirf ek baar chahiye. Import ke baad "Save to GitHub" dabana zaroori hai. (Database rules mein read allowed hona chahiye)</div>
             <button class="btn" id="btnImport" style="margin-top:10px;"><i class="fa-solid fa-download"></i> Sab kuch import karo</button>
+        </div>
+    </div>
+</div>
+
+<!-- ACTION BAR (list screens) -->
+<div class="actbar" id="actbar">
+    <button class="btn" id="btnAdd2">Add New</button>
+    <button class="btn" id="btnReload2">Reload</button>
+</div>
+
+<div class="actbar2" id="actbar2">
+    <button class="btn" id="btnAddLink">Add New Link</button>
+    <button class="btn" id="btnLinksBack">Back</button>
+</div>
+
+<!-- MOVE DIALOG -->
+<div class="modal center" id="moveModal" style="z-index:70;">
+    <div class="sheet">
+        <h3 id="mvTitle">Move</h3>
+        <label>Current Position</label><input id="mvCur" readonly>
+        <label>New Position</label><input id="mvNew" type="number" inputmode="numeric" placeholder="New Position">
+        <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn" id="mvNo" style="flex:1;">Cancel</button>
+            <button class="btn primary" id="mvYes" style="flex:1;">Move</button>
         </div>
     </div>
 </div>
@@ -126,10 +380,10 @@ textarea { min-height: 64px; resize: vertical; }
 <!-- ITEM MODAL -->
 <div class="modal" id="modal">
     <div class="sheet">
-        <h3 id="mTitle">Add</h3>
+        <div class="mhead"><button class="xbtn" id="mX" aria-label="Close">&#10005;</button><h3 id="mTitle">Add</h3></div>
         <div id="mFields"></div>
         <div class="preview" id="mPreview"><img id="mImg" alt=""><span class="hint">Image preview (gol shape mein)</span></div>
-        <div style="display:flex;gap:8px;margin-top:16px;">
+        <div class="mfoot">
             <button class="btn" id="mCancel" style="flex:1;">Cancel</button>
             <button class="btn primary" id="mOk" style="flex:2;"><i class="fa-solid fa-check"></i> OK</button>
         </div>
@@ -137,35 +391,119 @@ textarea { min-height: 64px; resize: vertical; }
     </div>
 </div>
 
+<!-- confirm (browser ke confirm() ki jagah: WebView mein wo block ho jata hai) -->
+<div class="modal center" id="confirmModal" style="z-index:70;">
+    <div class="sheet">
+        <h3 id="cfMsg">Confirm?</h3>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+            <button class="btn" id="cfNo" style="flex:1;">Nahi</button>
+            <button class="btn danger" id="cfYes" style="flex:1;">Haan</button>
+        </div>
+    </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 /* ---------- Collections (app ke database names ke mutabiq) ---------- */
+const SPORTS = ['cricket','football','boxing','wrestling','motorsport','tennis','basketball','hockey','baseball','rugby','volleyball','golf','other'];
 const COLLECTIONS = {
+    events: { label: 'Live Events', hint: 'Yahan se Live Event screen ke matches add hote hain. Start time ke hisaab se app khud Upcoming -> Live -> Finished karti hai. Channels: "+ Add channel" dabayein. Referer / User-Agent / Origin / ClearKey "optional" section mein bhar sakte hain.', fields: [
+        { k: 'sport', l: 'Sport', type: 'select', opts: SPORTS, req: true },
+        { k: 'league', l: 'Title (jaise ICC WORLD TEST CHAMPIONSHIP)', req: true },
+        { k: 'leagueLogo', l: 'Match / League image link (chhota logo)', img: true },
+        { k: 'team1', l: 'Team 1 naam', req: true }, { k: 'team1Logo', l: 'Team 1 image link' },
+        { k: 'team2', l: 'Team 2 naam', req: true }, { k: 'team2Logo', l: 'Team 2 image link' },
+        { k: 'start', l: 'Start time (apne phone ka waqt)', type: 'datetime', req: true },
+        { k: 'duration', l: 'Match kitne minute chalega (khali = 180)', ph: '180' },
+        { k: 'status', l: 'Status', type: 'select', opts: ['auto', 'live', 'upcoming', 'finished'] },
+        { k: 'hot', l: 'HOT tag', type: 'select', opts: ['no', 'yes'] },
+        { k: 'channels', l: 'Channels (stream links)', type: 'channels' } ] },
+    matchEdits: { label: 'API Matches', noThumb: true, noHide: true,
+        hint: 'Match API (cricapi) se jo matches aate hain unhe yahan se badlein: team ka naam, logo, title, start time ya status, ya match app se chhupa dein. Sirf wahi khana bharein jo badalna ho, baqi khali chhor dein (khali = API wala). Save to GitHub dabane ke baad app mein badal jata hai.',
+        titleFn: it => it.label || it.matchId || 'API match',
+        subFn: it => (it.hide === 'yes' ? 'APP SE CHHUPA HUA' : ['team1', 'team2', 'team1Logo', 'team2Logo', 'league', 'start', 'status'].filter(k => it[k] && it[k] !== 'auto').map(k => ({ team1: 'team 1', team2: 'team 2', team1Logo: 'logo 1', team2Logo: 'logo 2', league: 'title', start: 'time', status: 'status' }[k])).join(', ') || 'koi badlav nahi'),
+        validate: o => {
+            if (!o.matchId) return 'Kaun sa match chunna hai - pehle API matches load hone dein';
+            const dup = (state.matchEdits ? state.matchEdits.data : []).find(x => x.matchId === o.matchId && x.id !== o.id);
+            if (dup) return 'Is match ka edit pehle se maujood hai - usi ko edit karein';
+            const m = API_MATCHES.find(x => x.id === o.matchId);
+            if (m) o.label = m.title;
+            return '';
+        },
+        fields: [
+            { k: 'matchId', l: 'Kaun sa match', type: 'select', req: true, get opts() { return apiMatchOpts(); } },
+            { k: 'hide', l: 'Is match ko app se chhupao', type: 'select', opts: ['no', 'yes'] },
+            { k: 'league', l: 'Title (jaise ICC WORLD TEST CHAMPIONSHIP)' },
+            { k: 'team1', l: 'Team 1 naam' }, { k: 'team1Logo', l: 'Team 1 logo (image link)' },
+            { k: 'team2', l: 'Team 2 naam' }, { k: 'team2Logo', l: 'Team 2 logo (image link)' },
+            { k: 'start', l: 'Start time (apne phone ka waqt)', type: 'datetime' },
+            { k: 'status', l: 'Status', type: 'select', opts: ['auto', 'live', 'upcoming', 'finished'] } ] },
     liveChannels: { label: 'Trending Live', fields: [
         { k: 'name', l: 'Channel naam', req: true }, { k: 'subtitle', l: 'Subtitle (Kids / News / Sports)' },
-        { k: 'image', l: 'Image URL (direct .png/.jpg)', img: true }, { k: 'url', l: 'Stream URL (m3u8)' }, { k: 'views', l: 'Views (jaise 5.8k)' } ] },
+        { k: 'image', l: 'Image URL (direct .png/.jpg)', img: true }, { k: 'url', l: 'Stream URL (m3u8 / mpd / mp4)', type: 'stream' }, { k: 'views', l: 'Views (jaise 5.8k)' } ] },
     liveTvScreen: { label: 'Live TV', fields: [
         { k: 'name', l: 'Channel naam', req: true }, { k: 'category', l: 'Category (News / Ent / Islamic)' },
-        { k: 'image', l: 'Image URL (direct .png/.jpg)', img: true }, { k: 'url', l: 'Stream URL (m3u8)' } ] },
+        { k: 'image', l: 'Image URL (direct .png/.jpg)', img: true }, { k: 'url', l: 'Stream URL (m3u8 / mpd / mp4)', type: 'stream' } ] },
     newsUpdates: { label: 'News', fields: [
         { k: 'name', l: 'Channel naam', req: true }, { k: 'category', l: 'Category (News / Islamic)' },
-        { k: 'image', l: 'Image URL (direct .png/.jpg)', img: true }, { k: 'url', l: 'Stream URL (m3u8)' } ] },
+        { k: 'image', l: 'Image URL (direct .png/.jpg)', img: true }, { k: 'url', l: 'Stream URL (m3u8 / mpd / mp4)', type: 'stream' } ] },
     playlist: { label: 'Explore', fields: [
         { k: 'name', l: 'Naam', req: true }, { k: 'category', l: 'Category' },
-        { k: 'image', l: 'Image URL', img: true }, { k: 'url', l: 'Link / Stream URL' } ] },
+        { k: 'image', l: 'Image URL', img: true }, { k: 'url', l: 'Link / Stream URL', type: 'stream' } ] },
     worldwide: { label: 'Worldwide', fields: [
         { k: 'name', l: 'Naam', req: true }, { k: 'category', l: 'Category' },
-        { k: 'image', l: 'Image URL', img: true }, { k: 'url', l: 'Link / Stream URL' } ] },
+        { k: 'image', l: 'Image URL', img: true }, { k: 'url', l: 'Link / Stream URL', type: 'stream' } ] },
     notifications: { label: 'Notifications', hint: 'Naya notification add karne par har user ko app khulte hi popup dikhega. Skip karne ke baad wo dobara nahi aata jab tak naya notification add na ho.', fields: [
         { k: 'title', l: 'Title (optional)' }, { k: 'message', l: 'Message', req: true, area: true } ] },
-    settings: { label: 'Settings', single: true }
+    ads: { label: 'Ads', noThumb: true, noHide: true,
+        hint: 'Har ad unit yahan add karein (network + format + unit ID). App pehle "Ads Settings" ki network tarteeb dekhti hai, phir har network ke units priority (1 = sab se pehle) ke hisaab se try karti hai. Koi network sirf tab chalta hai jab uska SDK APK ke andar ho (abhi: Start.io, Unity Ads; AdMaven jab uski SDK APK me aaye).',
+        titleFn: it => [it.network || '?', it.format || '?', it.name || ''].filter(Boolean).join(' · '),
+        subFn: it => (it.unitId ? it.unitId : '(unit ID nahi)') + ' • priority ' + (it.priority != null ? it.priority : 1) + ' • ' + (it.enabled || 'yes'),
+        validate: o => {
+            const id = o.unitId || '';
+            if (o.network !== 'startio' && !id) return 'Unit ID zaroori hai (Start.io ke ilawa)';
+            if (o.priority == null) o.priority = 1;
+            return '';
+        },
+        fields: [
+            { k: 'network', l: 'Network', type: 'select', opts: ['startio', 'unity', 'admaven'], req: true },
+            { k: 'format', l: 'Format', type: 'select', opts: ['banner', 'interstitial', 'rewarded'], req: true },
+            { k: 'name', l: 'Naam / label (jaise Home banner)' },
+            { k: 'unitId', l: 'Ad Unit ID' },
+            { k: 'priority', l: 'Priority (1 = sab se pehle)', type: 'number', ph: '1' },
+            { k: 'enabled', l: 'Enabled', type: 'select', opts: ['yes', 'no'] } ] },
+    adsConfig: { label: 'Ads Settings', single: true },
+    loading: { label: 'Loading Screen', single: true },
+    settings: { label: 'Settings', single: true },
+    picker: { label: 'Match Picker', special: true },
+    push: { label: 'Push', special: true }
 };
-const ORDER = ['liveChannels', 'liveTvScreen', 'newsUpdates', 'playlist', 'worldwide', 'notifications', 'settings'];
+// data files jo GitHub par save hoti hain
+const ORDER = ['events', 'matchEdits', 'liveChannels', 'liveTvScreen', 'newsUpdates', 'playlist', 'worldwide', 'notifications', 'ads', 'adsConfig', 'loading', 'settings'];
+// tabs (Push ki koi data file nahi hoti)
+const TABS = ORDER.concat(['picker', 'push']);
+// Firebase import sirf purane data ke liye (naye tabs Firebase mein nahi the)
+const IMPORT_ORDER = ['events', 'liveChannels', 'liveTvScreen', 'newsUpdates', 'playlist', 'worldwide', 'notifications', 'settings'];
 
 const SETTINGS_FIELDS = [
     { h: 'Live Event (upar chalne wali patti)' },
     { k: 'ticker', l: 'Ticker text (khali chhoda to patti nahi dikhegi)', ph: 'Welcome to SPRtix | Contact: ...' },
+    { w: 'Ye file GitHub par PUBLIC hai. Yahan koi secret key mat rakhein, koi bhi usay dekh kar istemal kar sakta hai.' },
+    { k: 'apiKey', l: 'API key (app ke liye)', ph: 'jo bhi API key ho' },
+    { h: 'Match List / Live Score API (Live Event screen)' },
+    { w: 'API link mein apikey likhi ho to wo GitHub par PUBLIC dikhegi. Behtar: link mein apikey ki jagah {{KEY}} likhein aur asli key GitHub Secret MATCH_API_KEY mein rakhein.' },
+    { k: 'matchApiEnabled', l: 'Match API on / off', type: 'select', opts: ['yes', 'no'], def: 'yes' },
+    { k: 'matchApiUrls', l: 'API links (har line mein ek). Match list ke baad chahein to Live Score API ka link neeche ki line mein', type: 'textarea', ph: 'https://api.cricapi.com/v1/matches?apikey={{KEY}}&offset=0' },
+    { k: 'matchApiRefresh', l: 'Refresh minutes (sirf tab jab app khud API call kare; GitHub bot apna hisaab khud rakhta hai)', type: 'number', def: 20 },
+    { h: 'Match notification, logo aur tarteeb' },
+    { k: 'matchNotifyEnabled', l: 'Match shuru hone se pehle notification bhejo', type: 'select', opts: ['yes', 'no'], def: 'yes' },
+    { k: 'matchNotifyLeadMin', l: 'Match shuru hone se kitne minute PEHLE notification jaye (kam az kam 5)', type: 'number', def: 20 },
+    { k: 'matchWatchKeywords', l: 'Kin matches ke liye? Team / league ke naam comma se alag (jaise: pakistan, india, world cup). Khali = har match', ph: 'pakistan, india, world cup' },
+    { k: 'matchTeamLogos', l: 'Team logo (har line mein ek: Team naam | image link). Yahan na ho to API ka logo, phir country ka flag, phir naam wala badge lagta hai', type: 'textarea', ph: 'Punjab Kings | https://.../logo.png' },
+    { k: 'eventSort', l: 'Live Event list ki tarteeb: manual = Admin ke Up / Down ke hisaab se, time = sirf waqt ke hisaab se', type: 'select', opts: ['manual', 'time'], def: 'manual' },
+    { h: 'Player' },
+    { k: 'proxyUrl', l: 'Stream proxy URL (optional, Referer/User-Agent wale links ke liye)', ph: 'https://name.you.workers.dev/' },
     { h: 'Share' },
     { k: 'shareMessage', l: 'Share message' },
     { h: 'Connect Us (jo khali ho wo app mein nahi dikhega)' },
@@ -181,13 +519,206 @@ const SETTINGS_FIELDS = [
     { k: 'updateMessage', l: 'Update message' }
 ];
 
+const YN = ['yes', 'no'], NY = ['no', 'yes'];
+const ADS_CFG_FIELDS = [
+    { h: 'Master' },
+    { k: 'masterEnabled', l: 'Sab ads on / off', type: 'select', opts: YN, def: 'yes' },
+    { k: 'testMode', l: 'Test mode (sirf Unity ke liye, Start.io hamesha real)', type: 'select', opts: NY, def: 'no' },
+    { k: 'waterfallOrder', l: 'Networks ki tarteeb (comma se alag)', def: 'startio,unity,admaven', ph: 'startio,unity,admaven' },
+    { h: 'Banner' },
+    { k: 'bannerEnabled', l: 'Banner ads', type: 'select', opts: YN, def: 'yes' },
+    { h: 'Interstitial' },
+    { k: 'interstitialEnabled', l: 'Interstitial ads', type: 'select', opts: YN, def: 'yes' },
+    { k: 'interstitialFirstDelaySeconds', l: 'App khulne ke kitne second baad pehla ad', type: 'number', def: 60 },
+    { k: 'interstitialIntervalSeconds', l: 'Do ads ke beech kam az kam kitne second', type: 'number', def: 120 },
+    { k: 'interstitialMaxPerSession', l: 'Ek session me zyada se zyada kitne ads', type: 'number', def: 6 },
+    { h: 'Rewarded video' },
+    { k: 'rewardedEnabled', l: 'Rewarded ads', type: 'select', opts: YN, def: 'yes' },
+    { k: 'rewardedEveryNClicks', l: 'Har kitne channel click par rewarded ad', type: 'number', def: 2 },
+    { k: 'rewardedLoadTimeoutSeconds', l: 'Ad load hone ka intezar (second)', type: 'number', def: 8 },
+    { k: 'rewardedMaxWaitSeconds', l: 'Ad ke baad zyada se zyada intezar (second)', type: 'number', def: 40 },
+    { h: 'Network keys (ye public hain, secret nahi)' },
+    { k: 'admavenKey', l: 'AdMaven key' },
+    { k: 'unityGameId', l: 'Unity Game ID' }
+];
+const LOADING_FIELDS = [
+    { h: 'Loading screen' },
+    { k: 'enabled', l: 'Custom loading screen on', type: 'select', opts: YN, def: 'yes' },
+    { k: 'imageOnly', l: 'Sirf image mode: logo, title, subtitle aur progress sab chhup jayein, poori screen par sirf neeche wali background image dikhe', type: 'select', opts: YN, def: 'no' },
+    { k: 'logoUrl', l: 'Logo image link (png / webp, transparent behtar)', ph: 'https://...' },
+    { k: 'title', l: 'Title', def: 'SPRtix' },
+    { k: 'subtitle', l: 'Subtitle', def: 'Live TV & Sports' },
+    { h: 'Colours aur background' },
+    { k: 'backgroundColor', l: 'Background colour', type: 'color', def: '#030712' },
+    { k: 'backgroundImageUrl', l: 'Background image link (poori screen par lagegi. Portrait 1080x2400, jpg / webp, 500 KB se kam)', ph: 'https://...' },
+    { k: 'backgroundFit', l: 'Image ka size: cover = poori screen bhare (kinare kat sakte hain), contain = poori image dikhe', type: 'select', opts: ['cover', 'contain'], def: 'cover' },
+    { k: 'titleColor', l: 'Title colour', type: 'color', def: '#ffffff' },
+    { k: 'subtitleColor', l: 'Subtitle colour', type: 'color', def: '#94a3b8' },
+    { k: 'accentColor', l: 'Accent colour (progress bar)', type: 'color', def: '#00f2fe' },
+    { h: 'Animation' },
+    { k: 'animation', l: 'Logo animation', type: 'select', opts: ['pulse', 'fade', 'rotate', 'bounce', 'none'], def: 'pulse' },
+    { k: 'showProgress', l: 'Progress bar dikhayein', type: 'select', opts: YN, def: 'yes' },
+    { k: 'minDurationMs', l: 'Kam az kam kitni der (milliseconds)', type: 'number', def: 1200 },
+    { k: 'maxDurationMs', l: 'Zyada se zyada kitni der (milliseconds)', type: 'number', def: 3000 }
+];
+const SINGLES = { settings: SETTINGS_FIELDS, adsConfig: ADS_CFG_FIELDS, loading: LOADING_FIELDS };
+const SINGLE_TITLES = {
+    settings: '<i class="fa-solid fa-gear"></i> App Settings',
+    adsConfig: '<i class="fa-solid fa-sack-dollar"></i> Ads Settings',
+    loading: '<i class="fa-solid fa-hourglass-half"></i> Loading Screen'
+};
+
+const ONESIGNAL_APP_ID = '3a4a7c9f-13ad-4393-b554-4ed3d1b1db7d';
+const PUSH_WORKFLOW = 'send-push.yml';
+
+// "hidden" flag: true / "true" / "yes" / 1 => app me nahi dikhta
+const isHidden = it => !!it && (it.hidden === true || it.hidden === 'true' || it.hidden === 'yes' || it.hidden === 1);
+const optV = o => (o && typeof o === 'object') ? o.v : o;     // select option: value
+const optT = o => (o && typeof o === 'object') ? o.t : o;     // select option: text shown
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 let cfg = { owner: '', repo: '', branch: 'main', folder: 'data', token: '' };
+// matches published by the GitHub bot (data/matchApi.json) - used by the "API Matches" tab
+let API_MATCHES = [], apiMatchesState = 0;   // 0 = not loaded, 1 = loading, 2 = done
+async function loadApiMatches() {
+    apiMatchesState = 1;
+    try {
+        const r = await fetch(rawBase() + 'matchApi.json?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) { const j = await r.json(); API_MATCHES = Array.isArray(j.ev) ? j.ev : []; }
+    } catch (e) { }
+    apiMatchesState = 2;
+}
+function apiMatchOpts() {
+    const st = { upcoming: 'upcoming', live: 'LIVE', finished: 'finished' };
+    const opts = API_MATCHES.slice().sort((a, b) => (a.startMs || 9e15) - (b.startMs || 9e15)).map(m => ({
+        v: m.id,
+        t: (m.title || m.id) + ' • ' + (m.startMs ? new Date(m.startMs).toLocaleDateString([], { day: '2-digit', month: 'short' }) : '') + ' • ' + (st[m.manual] || '')
+    }));
+    ((state.matchEdits && state.matchEdits.data) || []).forEach(x => {      // already edited matches that dropped out of the API list stay editable
+        if (x.matchId && !opts.some(o => o.v === x.matchId)) opts.push({ v: x.matchId, t: (x.label || x.matchId) + ' (ab API list mein nahi)' });
+    });
+    if (!opts.length) opts.push({ v: '', t: apiMatchesState === 2 ? '(abhi API ka koi match nahi mila)' : '(matches load ho rahe hain...)' });
+    return opts;
+}
 let state = {};            // name -> { data, sha, dirty }
-let current = 'liveChannels';
+let current = 'events';
 let editIndex = -1;
+let view = 'home';                 // 'home' = menu grid, 'tab' = koi screen khuli hai, 'links' = match ke channels
+let linkEv = -1, linkIdx = -1, modalMode = 'item';
+let navDepth = 0, skipPops = 0;
+function navPush() { try { history.pushState({ n: 1 }, ''); navDepth++; } catch (e) {} }
+function navBack() { if (navDepth > 0) { skipPops++; navDepth--; history.back(); } }
+function closeModal() { if ($('modal').classList.contains('show')) { $('modal').classList.remove('show'); navBack(); } }
+function goHome() {
+    if (SINGLES[current]) { try { readSingle(current); } catch (e) {} }
+    view = 'home'; refreshUI(); window.scrollTo(0, 0);
+}
+window.addEventListener('popstate', () => {
+    if (skipPops > 0) { skipPops--; return; }
+    if (navDepth > 0) navDepth--;
+    if ($('modal').classList.contains('show')) { $('modal').classList.remove('show'); return; }
+    if ($('moveModal').classList.contains('show')) { $('moveModal').classList.remove('show'); return; }
+    if (view === 'links') { view = 'tab'; refreshUI(); window.scrollTo(0, 0); return; }
+    if (view === 'tab') goHome();
+});
+
+/* ---------- stream links: Referer / User-Agent / Origin / ClearKey ---------- */
+const HEX_KEY = /^[0-9a-f]{32}:[0-9a-f]{32}$/i;
+const KNOWN_H = { 'user-agent': 'User-Agent', 'referer': 'Referer', 'referrer': 'Referer', 'origin': 'Origin', 'cookie': 'Cookie', 'authorization': 'Authorization', 'accept': 'Accept', 'accept-language': 'Accept-Language', 'host': 'Host' };
+const KEY_NAMES = ['key', 'clearkey', 'drm', 'drmlicense', 'license_key', 'licensekey'];
+const IGNORED_NAMES = ['drmscheme', 'drmversion', 'drm_scheme'];
+
+// "url|Referer=..|User-Agent=..|kid:key"  ->  fields (same rules as the app)
+function parseSpec(raw) {
+    const parts = String(raw || '').split('|');
+    const o = { url: (parts[0] || '').trim(), referer: '', origin: '', userAgent: '', clearKey: '', extra: {} };
+    for (let i = 1; i < parts.length; i++) {
+        const part = parts[i].trim();
+        if (!part) continue;
+        if (HEX_KEY.test(part)) { o.clearKey = part; continue; }
+        if (part.indexOf('=') < 0) continue;
+        let last = null;
+        part.split('&').forEach(tok => {
+            const eq = tok.indexOf('=');
+            const k = eq > -1 ? tok.slice(0, eq).trim().toLowerCase() : '';
+            const v = eq > -1 ? tok.slice(eq + 1).trim() : '';
+            const put = (name, val) => {
+                if (name === 'Referer') o.referer = val; else if (name === 'Origin') o.origin = val;
+                else if (name === 'User-Agent') o.userAgent = val; else o.extra[name] = val;
+            };
+            if (eq > -1 && IGNORED_NAMES.indexOf(k) > -1) { last = null; return; }
+            if (eq > -1 && KEY_NAMES.indexOf(k) > -1) { if (HEX_KEY.test(v)) o.clearKey = v; last = null; return; }
+            if (eq > -1 && (KNOWN_H[k] || /^x-[a-z0-9-]+$/.test(k))) { last = KNOWN_H[k] || k; put(last, v); return; }
+            if (last) { // "&" was part of the previous value
+                const add = '&' + tok;
+                if (last === 'Referer') o.referer += add; else if (last === 'Origin') o.origin += add;
+                else if (last === 'User-Agent') o.userAgent += add; else o.extra[last] += add;
+            }
+        });
+    }
+    return o;
+}
+function buildSpec(o) {
+    const clean = v => String(v || '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '%7C').trim();
+    if (!clean(o.url)) return '';
+    let out = String(o.url).replace(/[\r\n]+/g, '').trim();
+    if (clean(o.referer)) out += '|Referer=' + clean(o.referer);
+    if (clean(o.origin)) out += '|Origin=' + clean(o.origin);
+    if (clean(o.userAgent)) out += '|User-Agent=' + clean(o.userAgent);
+    Object.keys(o.extra || {}).forEach(k => { out += '|' + k + '=' + clean(o.extra[k]); });
+    if (clean(o.clearKey)) out += '|' + clean(o.clearKey);
+    return out;
+}
+function streamEd(spec) {
+    const s = parseSpec(spec);
+    const adv = s.referer || s.origin || s.userAgent || s.clearKey || Object.keys(s.extra).length;
+    return `<input class="sp-url" placeholder="https://....m3u8 / .mpd / .mp4  (full link with |Referer=... bhi paste kar sakte hain)" value="${esc(s.url)}">
+        <details ${adv ? 'open' : ''}><summary>Referer / User-Agent / Origin / ClearKey (optional)</summary>
+            <label>Referer</label><input class="sp-ref" placeholder="https://site.com/" value="${esc(s.referer)}">
+            <label>Origin</label><input class="sp-org" placeholder="https://site.com" value="${esc(s.origin)}">
+            <label>User-Agent</label><input class="sp-ua" placeholder="Mozilla/5.0 ..." value="${esc(s.userAgent)}">
+            <label>DRM ClearKey (kid:key)</label><input class="sp-key" placeholder="32 hex : 32 hex" value="${esc(s.clearKey)}">
+            <input type="hidden" class="sp-extra" value="${esc(JSON.stringify(s.extra))}">
+        </details>`;
+}
+function readStream(el) {
+    const v = c => { const n = el.querySelector(c); return n ? n.value : ''; };
+    let extra = {}; try { extra = JSON.parse(v('.sp-extra') || '{}'); } catch (e) {}
+    return buildSpec({ url: v('.sp-url'), referer: v('.sp-ref'), origin: v('.sp-org'), userAgent: v('.sp-ua'), clearKey: v('.sp-key'), extra });
+}
+function chRow(name, spec) {
+    return `<div class="chrow"><div class="chhead"><input class="ch-name" placeholder="Channel naam (jaise Ten Sports)" value="${esc(name)}"><button type="button" class="btn small danger" data-act="rmch">✕</button></div>${streamEd(spec)}</div>`;
+}
+function channelsEd(text) {
+    const rows = [];
+    String(text || '').split(/\r?\n/).forEach(line => {
+        line = line.trim(); if (!line) return;
+        const first = line.split('|')[0].trim();
+        let name = '', spec = line;
+        if (line.indexOf('|') > -1 && !/^https?:\/\//i.test(first)) { name = first; spec = line.slice(line.indexOf('|') + 1).trim(); }
+        rows.push(chRow(name, spec));
+    });
+    if (!rows.length) rows.push(chRow('', ''));
+    return rows.join('');
+}
+function readChannels(box) {
+    const lines = [];
+    box.querySelectorAll('.chrow').forEach(row => {
+        const spec = readStream(row);
+        if (!spec) return;
+        const name = row.querySelector('.ch-name').value.replace(/\|/g, ' ').trim();
+        lines.push(name ? name + ' | ' + spec : spec);
+    });
+    return lines.join('\n');
+}
+// ClearKey format check before saving
+function badKey(root) {
+    let bad = false;
+    root.querySelectorAll('.sp-key').forEach(i => { const v = i.value.trim(); if (v && !HEX_KEY.test(v)) bad = true; });
+    return bad;
+}
 
 /* ---------- helpers ---------- */
 function toast(msg, err) {
@@ -202,6 +733,9 @@ function filePath(name) { return (cfg.folder ? cfg.folder.replace(/^\/|\/$/g, ''
 /* ---------- GitHub API ---------- */
 function apiUrl(path) {
     return `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
+}
+function repoApi(path) {
+    return `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/${path}`;
 }
 function headers() {
     return { 'Authorization': 'Bearer ' + cfg.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
@@ -229,7 +763,7 @@ async function putFile(name, text, sha) {
         throw new Error(msg);
     }
     const j = await r.json();
-    return j.content.sha;
+    return { sha: j.content.sha, commit: j.commit && j.commit.html_url };
 }
 async function errText(r) {
     let m = r.status + '';
@@ -240,7 +774,21 @@ async function errText(r) {
 }
 
 /* ---------- load / save ---------- */
-async function loadCollection(name) {
+/* ---------- cache: panel foran khule, GitHub se peeche taaza hota rahe ---------- */
+function cacheKey() { return 'sprtix_admin_cache_v1_' + [cfg.owner, cfg.repo, cfg.branch, cfg.folder].join('/'); }
+function readCache() { try { return JSON.parse(localStorage.getItem(cacheKey()) || 'null'); } catch (e) { return null; } }
+function writeCache() {
+    try {
+        const old = readCache(), cols = (old && old.cols) || {};
+        // jin collections me abhi save na hui tabdeeli ho unka purana (saaf) cache hi rehne do
+        ORDER.forEach(n => { const st = state[n]; if (st && !st.dirty) cols[n] = { data: st.data, sha: st.sha }; });
+        localStorage.setItem(cacheKey(), JSON.stringify({ t: Date.now(), cols }));
+    } catch (e) { /* jagah kam ho to cache chhod do */ }
+}
+function emptyState(n) { return { data: COLLECTIONS[n].single ? {} : [], sha: null, dirty: false }; }
+
+/* ---------- load / save ---------- */
+async function fetchCollection(name) {
     const f = await getFile(name);
     let data;
     if (!f.exists) data = COLLECTIONS[name].single ? {} : [];
@@ -251,95 +799,1191 @@ async function loadCollection(name) {
             data.forEach(it => { if (!it.id) it.id = newId(); });
         } else if (Array.isArray(data) || !data) data = {};
     }
-    state[name] = { data, sha: f.sha || null, dirty: false };
+    return { data, sha: f.sha || null };
 }
-async function loadAll() {
-    for (const n of ORDER) await loadCollection(n);
+async function loadCollection(name) {
+    const r = await fetchCollection(name);
+    state[name] = { data: r.data, sha: r.sha, dirty: false };
+    writeCache();
 }
-async function saveCurrent() {
-    const st = state[current];
-    $('btnSave').disabled = true;
+// sab files ek saath (6 ek waqt me) - pehle ek ek kar ke aati thin, isi liye der lagti thi
+async function mapLimit(items, limit, fn) {
+    const out = new Array(items.length); let i = 0;
+    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+        while (i < items.length) {
+            const k = i++;
+            try { out[k] = { ok: true, v: await fn(items[k]) }; } catch (e) { out[k] = { ok: false, e }; }
+        }
+    }));
+    return out;
+}
+let syncPromise = null;
+function setBar(html, err) {
+    const t = $('connBarTxt'); t.innerHTML = html; t.classList.toggle('err', !!err);
+}
+function barBase() { return '<b>' + (cfg.owner ? esc(cfg.owner + '/' + cfg.repo) : '') + '</b>'; }
+function syncAll() {
+    if (syncPromise) return syncPromise;
+    syncPromise = (async () => {
+        let done = 0;
+        setBar(barBase() + ' • GitHub se taaza ho raha hai (0/' + ORDER.length + ')');
+        const res = await mapLimit(ORDER, 6, async n => {
+            const r = await fetchCollection(n); done++;
+            setBar(barBase() + ' • GitHub se taaza ho raha hai (' + done + '/' + ORDER.length + ')');
+            return r;
+        });
+        const failed = [], modalOpen = $('modal').classList.contains('show');
+        res.forEach((r, k) => {
+            const n = ORDER[k];
+            if (!r.ok) { failed.push(n + ': ' + r.e.message); return; }
+            const cur = state[n];
+            if (cur && (cur.dirty || (modalOpen && n === current))) cur.sha = r.v.sha;   // aap ke edits na chhedein, sirf sha naya
+            else state[n] = { data: r.v.data, sha: r.v.sha, dirty: false };
+        });
+        writeCache(); refreshUI();
+        const auth = failed.find(x => /\b(401|403)\b/.test(x));
+        if (auth) {
+            setBar(barBase() + ' • token galat / expire ya permission kam hai', true);
+            $('connectCard').classList.remove('hidden'); setConn('Token check karein: ' + auth, 'err');
+        } else if (failed.length) {
+            setBar(barBase() + ' • ' + failed.length + ' file load nahi hui (internet?) - cache dikh raha hai', true);
+        } else {
+            setBar('<b>✔</b> ' + esc(cfg.owner + '/' + cfg.repo) + ' • GitHub se taaza (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ')');
+        }
+        return failed;
+    })().finally(() => { syncPromise = null; });
+    return syncPromise;
+}
+function rawBase() {
+    return `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${cfg.branch}/${(cfg.folder || 'data').replace(/^\/|\/$/g, '')}/`;
+}
+function askConfirm(msg) {
+    return new Promise(res => {
+        $('cfMsg').textContent = msg;
+        $('confirmModal').classList.add('show');
+        const done = v => { $('confirmModal').classList.remove('show'); res(v); };
+        $('cfYes').onclick = () => done(true);
+        $('cfNo').onclick = () => done(false);
+    });
+}
+function renderResult(items, type, title) {
+    const r = $('saveResult');
+    r.className = 'result ' + type;
+    r.innerHTML = `<b>${esc(title)}</b>` + items.map(it => `<div class="l">${it}</div>`).join('') + '<div class="x" onclick="this.parentNode.className=\'result hidden\'">✕</div>';
+    r.scrollIntoView({ block: 'nearest' });
+}
+// GitHub par save hone ke baad check: kya app wali raw link par naya data aa gaya?
+async function verifyRaw(name, text) {
+    const url = rawBase() + name + '.json?t=' + Date.now();
     try {
-        if (current === 'settings') readSettings();
-        const text = JSON.stringify(st.data, null, 2) + '\n';
-        st.sha = await putFile(current, text, st.sha);
-        st.dirty = false;
-        toast('GitHub par save ho gaya ✔');
-    } catch (e) { toast(e.message, true); }
-    $('btnSave').disabled = false;
-    refreshUI();
+        const r = await fetch(url, { cache: 'no-store' });
+        if (r.status === 404) return { ok: false, msg: 'raw link nahi mili (404): repo private hai ya branch/folder galat. App ko data tab nahi milega.' };
+        if (!r.ok) return { ok: false, msg: 'raw link error ' + r.status };
+        const got = JSON.stringify(JSON.parse(await r.text()));
+        return got === JSON.stringify(JSON.parse(text))
+            ? { ok: true, msg: 'app wali link par naya data aa gaya' }
+            : { ok: false, msg: 'raw link par abhi purana data hai (GitHub 1-5 minute leta hai). App mein Refresh dabakar dobara dekhein.' };
+    } catch (e) { return { ok: false, msg: 'raw link check nahi ho saka' }; }
 }
 async function saveAllDirty() {
+    if (SINGLES[current]) readSingle(current);
+    if (syncPromise) { toast('GitHub se taaza data aa raha hai, ek lamha...'); await syncPromise; }
     const names = ORDER.filter(n => state[n] && state[n].dirty);
+    if (!names.length) { toast('Save karne ke liye koi badlav nahi hai'); return; }
     $('btnSave').disabled = true;
-    try {
-        for (const n of names) {
-            const st = state[n];
-            if (n === 'settings' && current === 'settings') readSettings();
-            st.sha = await putFile(n, JSON.stringify(st.data, null, 2) + '\n', st.sha);
-            st.dirty = false;
-        }
-        toast('Sab kuch GitHub par save ho gaya ✔');
-    } catch (e) { toast(e.message, true); }
+    renderResult(['GitHub par save ho raha hai...'], 'info', 'Please wait');
+    const saved = []; let error = null;
+    for (const n of names) {
+        const st = state[n];
+        const text = JSON.stringify(st.data, null, 2) + '\n';
+        try {
+            const r = await putFile(n, text, st.sha);
+            st.sha = r.sha; st.dirty = false;
+            saved.push({ n, text, commit: r.commit });
+        } catch (e) { error = { n, msg: e.message }; break; }
+    }
     $('btnSave').disabled = false;
+    writeCache();
     refreshUI();
+    const lines = saved.map(x => `✔ ${esc(COLLECTIONS[x.n].label)} save hua${x.commit ? ` — <a href="${esc(x.commit)}" target="_blank">commit dekhein</a>` : ''}<span id="v_${x.n}"> • check ho raha hai...</span>`);
+    if (error) lines.push(`✖ ${esc(COLLECTIONS[error.n].label)} save NAHI hua: ${esc(error.msg)}`);
+    renderResult(lines, error ? 'err' : 'ok', error ? 'Kuch save nahi hua' : 'GitHub par save ho gaya');
+    if (error) toast('Save mein error aaya (upar dekhein)', true); else toast('GitHub par save ho gaya ✔');
+    // naya data app wali raw link par pahuncha ya nahi
+    setTimeout(async () => {
+        for (const x of saved) {
+            let v = await verifyRaw(x.n, x.text);
+            if (!v.ok && v.msg.includes('purana')) { await new Promise(r => setTimeout(r, 4000)); v = await verifyRaw(x.n, x.text); }
+            const el = document.getElementById('v_' + x.n);
+            if (el) el.innerHTML = ` • ${v.ok ? '✔' : '⚠'} ${esc(v.msg)}`;
+        }
+    }, 2500);
 }
 
 /* ---------- UI ---------- */
-function refreshUI() {
-    // tabs
-    $('tabs').innerHTML = ORDER.map(n => `<div class="tab ${n === current ? 'active' : ''}" data-n="${n}">${esc(COLLECTIONS[n].label)}${state[n] && state[n].dirty ? '<span class="dirty"></span>' : ''}</div>`).join('');
-    $('tabs').querySelectorAll('.tab').forEach(t => t.onclick = () => { if (current === 'settings') syncSettings(); current = t.dataset.n; refreshUI(); });
-
-    const single = COLLECTIONS[current].single;
-    $('listCard').classList.toggle('hidden', single);
-    $('settingsCard').classList.toggle('hidden', !single);
-    if (single) renderSettings();
-    else { $('listHint').textContent = COLLECTIONS[current].hint || ''; renderList(); }
-
+function renderTabs() {
+    $('tabs').innerHTML = TABS.map(n => `<div class="tab" data-n="${n}">${esc(COLLECTIONS[n].label)}${state[n] && state[n].dirty ? '<span class="dirty"></span>' : ''}</div>`).join('')
+        + '<div class="tab" data-n="__logout">Logout</div>';
+    $('tabs').querySelectorAll('.tab').forEach(t => t.onclick = () => {
+        if (t.dataset.n === '__logout') { $('btnLogout').click(); return; }
+        if (SINGLES[current]) readSingle(current);
+        current = t.dataset.n; view = 'tab'; navPush(); refreshUI(); window.scrollTo(0, 0);
+    });
+}
+function updateSaveBar() {
     const dirtyNames = ORDER.filter(n => state[n] && state[n].dirty);
     $('savebar').classList.toggle('show', dirtyNames.length > 0);
     $('saveTxt').textContent = dirtyNames.length ? 'Save nahi hua: ' + dirtyNames.map(n => COLLECTIONS[n].label).join(', ') : '';
 }
-function renderSettings() {
-    const d = state.settings.data;
-    $('settingsFields').innerHTML = SETTINGS_FIELDS.map(f => f.h
-        ? `<h2 style="margin-top:16px;">${esc(f.h)}</h2>`
-        : `<label>${esc(f.l)}</label><input data-sk="${f.k}" value="${esc(d[f.k] || '')}" placeholder="${esc(f.ph || '')}">`).join('');
+function refreshUI() {
+    if (current === 'matchEdits' && apiMatchesState === 0) loadApiMatches().then(() => refreshUI());
+    renderTabs();
+    const _def = COLLECTIONS[current];
+    document.body.classList.toggle('in-tab', view !== 'home');
+    document.body.classList.toggle('show-act', view === 'tab' && !_def.single && !_def.special);
+    document.body.classList.toggle('show-act2', view === 'links');
+    $('tabs').classList.toggle('hidden', view !== 'home');
+    $('topTitle').textContent = view === 'links' ? 'Channels' : _def.label;
+    $('linksCard').classList.toggle('hidden', view !== 'links');
+    const def = COLLECTIONS[current];
+    const single = !!def.single;     // !! zaroori: undefined par classList.toggle ulta kaam karta tha
+    const special = !!def.special;
+    $('listCard').classList.toggle('hidden', single || special || view === 'links');
+    $('settingsCard').classList.toggle('hidden', !single);
+    $('pushCard').classList.toggle('hidden', current !== 'push');
+    $('pickerCard').classList.toggle('hidden', current !== 'picker');
+    if (single) renderSingle();
+    else if (current === 'picker') renderPicker();
+    else if (special) renderPush();
+    else if (view === 'links') renderLinks();
+    else { $('listHint').textContent = def.hint || ''; renderList(); }
+    updateSaveBar();
 }
-function readSettings() {
-    const d = state.settings.data; let changed = false;
-    $('settingsFields').querySelectorAll('[data-sk]').forEach(inp => {
-        const k = inp.dataset.sk, v = inp.value.trim();
-        if ((d[k] || '') !== v) { changed = true; if (v) d[k] = v; else delete d[k]; }
+
+/* ---- single-object editor (Settings, Ads Settings, Loading Screen) ---- */
+function fieldVal(d, f) { return d[f.k] != null ? d[f.k] : (f.def != null ? f.def : ''); }
+function renderSingle() {
+    const name = current, fields = SINGLES[name], d = state[name].data;
+    $('singleTitle').innerHTML = SINGLE_TITLES[name];
+    $('settingsFields').innerHTML = fields.map(f => {
+        if (f.h) return `<h2 style="margin-top:16px;">${esc(f.h)}</h2>`;
+        if (f.w) return `<div class="warnbox">⚠ ${esc(f.w)}</div>`;
+        const cur = String(fieldVal(d, f));
+        let input;
+        if (f.type === 'select') input = `<select data-sk="${f.k}">${f.opts.map(o => `<option value="${esc(optV(o))}" ${optV(o) === cur ? 'selected' : ''}>${esc(optT(o))}</option>`).join('')}</select>`;
+        else if (f.type === 'textarea') input = `<textarea data-sk="${f.k}" rows="3" placeholder="${esc(f.ph || '')}">${esc(cur)}</textarea>`;
+        else if (f.type === 'color') input = `<input type="color" data-sk="${f.k}" value="${esc(/^#[0-9a-f]{6}$/i.test(cur) ? cur : '#000000')}">`;
+        else if (f.type === 'number') input = `<input type="number" inputmode="numeric" data-sk="${f.k}" value="${esc(cur)}" placeholder="${esc(f.ph || '')}">`;
+        else input = `<input data-sk="${f.k}" value="${esc(cur)}" placeholder="${esc(f.ph || '')}">` + (IMG_KEY.test(f.k) ? UPL_HTML : '');
+        return `<label>${esc(f.l)}</label>` + input;
+    }).join('');
+    $('loadingPreviewBox').classList.toggle('hidden', name !== 'loading');
+    if (name === 'loading') updateLoadingPreview();
+}
+function readSingle(name) {
+    const fields = SINGLES[name]; if (!fields || !state[name]) return false;
+    const d = state[name].data, box = $('settingsFields');
+    const byKey = {}; fields.forEach(f => { if (f.k) byKey[f.k] = f; });
+    let changed = false;
+    box.querySelectorAll('[data-sk]').forEach(inp => {
+        const f = byKey[inp.dataset.sk];
+        if (f && String(fieldVal(d, f)) !== inp.value.trim()) changed = true;
     });
-    if (changed) state.settings.dirty = true;
-    return changed;
+    if (!changed) return false;
+    box.querySelectorAll('[data-sk]').forEach(inp => {
+        const f = byKey[inp.dataset.sk], k = inp.dataset.sk, v = inp.value.trim();
+        if (v === '') delete d[k];
+        else d[k] = (f && f.type === 'number' && !isNaN(Number(v))) ? Number(v) : v;
+    });
+    state[name].dirty = true;
+    return true;
 }
-function syncSettings() { readSettings(); }
+function loadingVals() {
+    const o = {};
+    LOADING_FIELDS.forEach(f => {
+        if (!f.k) return;
+        const el = $('settingsFields').querySelector(`[data-sk="${f.k}"]`);
+        o[f.k] = el ? el.value : (f.def != null ? String(f.def) : '');
+    });
+    return o;
+}
+function updateLoadingPreview() {
+    const v = loadingVals(), box = $('lpPhone');
+    box.style.backgroundColor = v.backgroundColor || '#030712';
+    box.style.backgroundSize = v.backgroundFit === 'contain' ? 'contain' : 'cover';
+    box.style.backgroundRepeat = 'no-repeat';
+    box.style.backgroundImage = v.backgroundImageUrl ? 'url("' + v.backgroundImageUrl.replace(/["\\\s]/g, c => encodeURIComponent(c)) + '")' : 'none';
+    if (v.imageOnly === 'yes') {
+        box.innerHTML = (v.backgroundImageUrl ? '' : '<div class="lp-sub" style="color:#fcd34d">Background image ka link daalein</div>') +
+            (v.enabled === 'no' ? '<div class="lp-off">Off hai: app apni purani loading screen dikhaye gi</div>' : '');
+        return;
+    }
+    const anim = v.animation && v.animation !== 'none' ? ' lp-a-' + v.animation : '';
+    const logo = v.logoUrl
+        ? `<img src="${esc(v.logoUrl)}" alt="" onerror="this.style.display='none'">`
+        : 'S';
+    box.innerHTML =
+        `<div class="lp-logo${anim}" style="color:${esc(v.accentColor)};${v.logoUrl ? '' : 'background:#0f172a;border-color:' + esc(v.accentColor)}">${logo}</div>` +
+        `<div class="lp-title" style="color:${esc(v.titleColor)}">${esc(v.title)}</div>` +
+        `<div class="lp-sub" style="color:${esc(v.subtitleColor)}">${esc(v.subtitle)}</div>` +
+        (v.showProgress !== 'no' ? `<div class="lp-bar"><i style="background:${esc(v.accentColor)}"></i></div>` : '') +
+        (v.enabled === 'no' ? '<div class="lp-off">Off hai: app apni purani loading screen dikhaye gi</div>' : '');
+}
+
+/* ---- list ---- */
+function evStatus(it) {
+    const st = it.status || 'auto';
+    if (st === 'live') return 'Live';
+    if (st === 'finished') return 'Ended';
+    if (st === 'upcoming') return 'Upcoming';
+    const t = new Date(it.start).getTime();
+    if (isNaN(t)) return '';
+    const dur = (Number(it.duration) || 180) * 60000, now = Date.now();
+    if (now >= t + dur) return 'Ended';
+    if (now >= t) return 'Live';
+    const m = Math.round((t - now) / 60000);
+    if (m < 60) return 'Starts in ' + m + ' min';
+    if (m < 1440) return 'Starts in ' + Math.round(m / 60) + ' hours';
+    return 'Starts in ' + Math.round(m / 1440) + ' days';
+}
 function renderList() {
+    const def = COLLECTIONS[current];
     const items = state[current].data;
     const q = $('searchBox').value.trim().toLowerCase();
     const rows = [];
     items.forEach((it, i) => {
-        const title = it.name || it.title || (it.message ? it.message.slice(0, 40) : '(naam nahi)');
-        const sub = it.subtitle || it.category || it.badge || (it.title && it.message ? it.message.slice(0, 60) : '');
+        const title = def.titleFn ? def.titleFn(it) : (it.name || it.title || (it.team1 ? it.team1 + ' vs ' + (it.team2 || '') : (it.message ? it.message.slice(0, 40) : '(naam nahi)')));
+        const sub = def.subFn ? def.subFn(it) : (it.subtitle || it.category || it.badge || (it.league ? (it.sport || '') + ' | ' + it.league + (it.start ? ' | ' + new Date(it.start).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '') : '') || (it.title && it.message ? it.message.slice(0, 60) : ''));
         if (q && !(title + ' ' + sub).toLowerCase().includes(q)) return;
-        rows.push(`<div class="item">
-            <img class="thumb" src="${esc(it.image || '')}" onerror="this.style.visibility='hidden'" alt="">
-            <div class="info"><div class="nm">${esc(title)}</div><div class="sb">${esc(sub)}${it.url ? ' • ' + esc(it.url) : ''}</div></div>
-            <div class="acts">
-                <button class="btn small" data-a="up" data-i="${i}" title="Upar"><i class="fa-solid fa-arrow-up"></i></button>
-                <button class="btn small" data-a="down" data-i="${i}" title="Neeche"><i class="fa-solid fa-arrow-down"></i></button>
-                <button class="btn small" data-a="edit" data-i="${i}"><i class="fa-solid fa-pen"></i></button>
-                <button class="btn small danger" data-a="del" data-i="${i}"><i class="fa-solid fa-trash"></i></button>
-            </div></div>`);
+        const hid = !def.noHide && isHidden(it);
+        if ($('hidOnly').checked && !hid) return;
+        const chCount = it.channels ? String(it.channels).split(/\r?\n/).filter(x => x.trim()).length : 0;
+        const acts = `<div class="acts">
+                ${current === 'events' ? `<button class="btn small wide" data-a="links" data-i="${i}">Channels (${chCount})</button>` : ''}
+                ${def.noHide ? '' : `<button class="btn small" data-a="hide" data-i="${i}">${hid ? 'Show' : 'Hide'}</button>`}
+                <button class="btn small" data-a="up" data-i="${i}" title="Upar">&#9650;</button>
+                <button class="btn small" data-a="down" data-i="${i}" title="Neeche">&#9660;</button>
+                <button class="btn small" data-a="edit" data-i="${i}">Edit</button>
+                <button class="btn small" data-a="dup" data-i="${i}">Copy</button>
+                <button class="btn small" data-a="del" data-i="${i}">Delete</button>
+            </div>`;
+        const badge = hid ? '<span class="badge-hid">Hidden</span>' : '';
+        if (current === 'events') {
+            const st = evStatus(it);
+            const when = it.start ? new Date(it.start).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+            rows.push(`<div class="item ev${hid ? ' is-hidden' : ''}" data-i="${i}">
+                ${it.hot === 'yes' || it.hot === true ? '<div class="ribbon">HOT</div>' : ''}${badge}
+                <div class="pill">${esc((it.sport ? it.sport.charAt(0).toUpperCase() + it.sport.slice(1) + ' II ' : '') + (it.league || ''))}</div>
+                <div class="num">${i + 1}</div>
+                <div class="body">
+                    <div class="team"><img src="${esc(it.team1Logo || '')}" onerror="this.style.visibility='hidden'" alt="">${esc(it.team1 || '')}</div>
+                    <div class="mid"><div class="st">${esc(st)}</div><div class="tm">${esc(when)}</div>${it.channels ? '<div class="tm">' + String(it.channels).split(/\r?\n/).filter(x => x.trim()).length + ' ch</div>' : ''}</div>
+                    <div class="team"><img src="${esc(it.team2Logo || '')}" onerror="this.style.visibility='hidden'" alt="">${esc(it.team2 || '')}</div>
+                </div>${acts}</div>`);
+            return;
+        }
+        const urlTxt = it.url ? esc(String(it.url).split('|')[0]) + (String(it.url).indexOf('|') > -1 ? ' (+headers)' : '') : '';
+        const chTxt = it.channels ? String(it.channels).split(/\r?\n/).filter(x => x.trim()).length + ' ch' : '';
+        rows.push(`<div class="item${hid ? ' is-hidden' : ''}">${badge}
+            <div class="it-head">
+                ${def.noThumb ? '' : `<img class="thumb" src="${esc(it.image || it.leagueLogo || it.team1Logo || '')}" onerror="this.style.visibility='hidden'" alt="">`}
+                <div class="nm">${esc(title)}</div><div class="num">${i + 1}</div>
+            </div>
+            ${sub ? `<div class="sb">${esc(sub)}</div>` : ''}
+            ${urlTxt ? `<div class="sb">${urlTxt}</div>` : ''}${chTxt ? `<div class="sb">${chTxt}</div>` : ''}
+            ${acts}</div>`);
     });
     $('list').innerHTML = rows.length ? rows.join('') : `<div class="empty">Abhi kuch nahi hai. "Add" dabayein.</div>`;
+    const hc = def.noHide ? 0 : items.filter(isHidden).length;
+    $('listHint').textContent = (def.hint || '') + (hc ? (def.hint ? '  ' : '') + '👁 Chhupe hue: ' + hc + ' (aankh wale button se wapas dikha sakte hain)' : '');
 }
-$('list').addEventListener('click', e => {
+$('list').addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
     const i = +b.dataset.i, arr = state[current].data;
+    if (b.dataset.a === 'links') openLinks(i);
     if (b.dataset.a === 'edit') openModal(i);
+    if (b.dataset.a === 'hide') {
+        const it = arr[i];
+        if (isHidden(it)) { delete it.hidden; toast('Ab app me DIKHEGA. "Save to GitHub" dabayein'); }
+        else { it.hidden = true; toast('App se CHHUP jayega. "Save to GitHub" dabayein'); }
+        state[current].dirty = true; refreshUI();
+    }
+    if (b.dataset.a === 'dup') { arr.splice(i + 1, 0, { ...arr[i], id: newId() }); state[current].dirty = true; refreshUI(); toast('Copy ban gayi (neeche), edit karke Save karein'); }
     if (b.dataset.a === 'del') {
-      
+        const nm = arr[i].name || arr[i].title || (arr[i].unitId ? arr[i].network + ' ' + arr[i].format : 'ye item');
+        if (await askConfirm('"' + nm + '" delete karna hai?')) { arr.splice(i, 1); state[current].dirty = true; refreshUI(); }
+    }
+    if (b.dataset.a === 'up' && i > 0) { [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; state[current].dirty = true; refreshUI(); }
+    if (b.dataset.a === 'down' && i < arr.length - 1) { [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]]; state[current].dirty = true; refreshUI(); }
+});
+$('searchBox').oninput = renderList;
+$('hidOnly').onchange = renderList;
+$('btnBack').onclick = () => {
+    if (view === 'links') { view = 'tab'; refreshUI(); window.scrollTo(0, 0); navBack(); return; }
+    goHome(); navBack();
+};
+$('btnAdd2').onclick = () => $('btnAdd').click();
+$('btnReload2').onclick = () => $('btnReload').click();
+
+
+/* ---------- Image upload (GitHub repo mein save + link) ---------- */
+const IMG_KEY = /(image|logo)/i;
+const UPL_HTML = '<div class="upl"><button type="button" class="btn small" data-upl="1"><i class="fa-solid fa-image"></i> Image upload karein</button><span class="upl-st"></span></div>';
+function blobToB64(blob) {
+    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('File parh nahi saka')); r.readAsDataURL(blob); });
+}
+async function prepImage(file) {
+    const t = file.type;
+    const extOf = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/svg+xml': 'svg' };
+    if (t === 'image/gif' || t === 'image/svg+xml') return { blob: file, ext: extOf[t] };
+    let bmp; try { bmp = await createImageBitmap(file); } catch (e) { return { blob: file, ext: extOf[t] || 'png' }; }
+    const sc = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+    if (sc === 1 && file.size < 700 * 1024) return { blob: file, ext: extOf[t] || 'png' };
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const jpg = t === 'image/jpeg';
+    const blob = await new Promise(r => c.toBlob(r, jpg ? 'image/jpeg' : 'image/webp', jpg ? 0.86 : 0.9));
+    if (!blob) return { blob: file, ext: extOf[t] || 'png' };
+    return { blob, ext: jpg ? 'jpg' : 'webp' };
+}
+async function uploadImage(file) {
+    if (!cfg.token || !cfg.owner || !cfg.repo) throw new Error('Pehle GitHub se Connect karein');
+    if (!/^image\//.test(file.type)) throw new Error('Sirf image file chunein');
+    if (file.size > 15 * 1024 * 1024) throw new Error('Image 15MB se choti honi chahiye');
+    const { blob, ext } = await prepImage(file);
+    const base = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'img';
+    const name = base + '-' + Date.now().toString(36) + '.' + ext;
+    const folder = (cfg.folder || 'data').replace(/^\/|\/$/g, '');
+    const r = await fetch(apiUrl(folder + '/images/' + name), {
+        method: 'PUT',
+        headers: { ...headers(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Admin: upload image ' + name, content: await blobToB64(blob), branch: cfg.branch })
+    });
+    if (!r.ok) {
+        let m = ''; try { m = (await r.json()).message || ''; } catch (e) {}
+        throw new Error('Upload fail (' + r.status + ') ' + m);
+    }
+    return rawBase() + 'images/' + name;
+}
+document.addEventListener('click', e => {
+    const b = e.target.closest('[data-upl]'); if (!b) return;
+    const box = b.closest('.upl'), inp = box.previousElementSibling, st = box.querySelector('.upl-st');
+    if (!inp || inp.tagName !== 'INPUT') return;
+    const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*';
+    fi.onchange = async () => {
+        const f = fi.files[0]; if (!f) return;
+        b.disabled = true; st.className = 'upl-st'; st.textContent = 'Upload ho rahi hai...';
+        try {
+            const url = await uploadImage(f);
+            inp.value = url;
+            inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true }));
+            st.className = 'upl-st ok'; st.textContent = 'Upload ho gayi ✔ link bhar diya gaya';
+            toast('Image upload ho gayi ✔');
+        } catch (err) { st.className = 'upl-st err'; st.textContent = err.message || 'Upload nahi hui'; toast(err.message || 'Upload nahi hui', true); }
+        b.disabled = false;
+    };
+    fi.click();
+});
+
+/* ---------- Match ke channels (links) screen ---------- */
+function getLinks(it) {
+    const out = [];
+    String(it.channels || '').split(/\r?\n/).forEach(line => {
+        line = line.trim(); if (!line) return;
+        const first = line.split('|')[0].trim();
+        let name = '', spec = line;
+        if (line.indexOf('|') > -1 && !/^https?:\/\//i.test(first)) { name = first; spec = line.slice(line.indexOf('|') + 1).trim(); }
+        out.push({ name, spec });
+    });
+    return out;
+}
+function setLinks(it, arr) {
+    const t = arr.map(l => l.name ? l.name + ' | ' + l.spec : l.spec).join('\n');
+    if (t) it.channels = t; else delete it.channels;
+}
+function openLinks(i) {
+    linkEv = i; view = 'links'; navPush(); refreshUI(); window.scrollTo(0, 0);
+}
+function renderLinks() {
+    const it = state.events.data[linkEv];
+    if (!it) { view = 'tab'; refreshUI(); return; }
+    const st = evStatus(it);
+    const when = it.start ? new Date(it.start).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+    $('lkEvent').innerHTML = `<div class="item ev lk-sum${isHidden(it) ? ' is-hidden' : ''}">
+        ${it.hot === 'yes' || it.hot === true ? '<div class="ribbon">HOT</div>' : ''}${isHidden(it) ? '<span class="badge-hid">Hidden</span>' : ''}
+        <div class="pill">${esc((it.sport ? it.sport.charAt(0).toUpperCase() + it.sport.slice(1) + ' II ' : '') + (it.league || ''))}</div>
+        <div class="body">
+            <div class="team"><img src="${esc(it.team1Logo || '')}" onerror="this.style.visibility='hidden'" alt="">${esc(it.team1 || '')}</div>
+            <div class="mid"><div class="st">${esc(st)}</div><div class="tm">${esc(when)}</div></div>
+            <div class="team"><img src="${esc(it.team2Logo || '')}" onerror="this.style.visibility='hidden'" alt="">${esc(it.team2 || '')}</div>
+        </div></div>`;
+    const links = getLinks(it);
+    $('lkList').innerHTML = links.length ? links.map((l, i) => {
+        const o = parseSpec(l.spec);
+        const hdr = [o.referer && 'Referer', o.origin && 'Origin', o.userAgent && 'User-Agent'].filter(Boolean).join(', ');
+        return `<div class="item">
+            <div class="it-head"><div class="nm">${esc(l.name || ('Link ' + (i + 1)))}</div><div class="num">${i + 1}</div></div>
+            <div class="sb">${esc(o.url)}</div>
+            ${o.clearKey ? `<div class="sb key">${esc(o.clearKey)}</div>` : ''}
+            ${hdr ? `<div class="sb fl">${esc(hdr)}</div>` : ''}
+            <div class="acts">
+                <button class="btn small" data-l="move" data-i="${i}">Move</button>
+                <button class="btn small" data-l="edit" data-i="${i}">Edit</button>
+                <button class="btn small" data-l="del" data-i="${i}">Delete</button>
+            </div></div>`;
+    }).join('') : '<div class="empty">Abhi koi channel nahi hai. "Add New Link" dabayein.</div>';
+}
+function openLinkModal(i) {
+    const it = state.events.data[linkEv]; if (!it) return;
+    linkIdx = i; modalMode = 'link';
+    const l = i >= 0 ? getLinks(it)[i] : { name: '', spec: '' };
+    $('mTitle').textContent = (i >= 0 ? 'Edit Link' : 'Add Link');
+    let ed = streamEd(l.spec);
+    if (ed.indexOf('<details open') < 0) ed = ed.replace('<details ', '<details open ');
+    $('mFields').innerHTML = `<div class="chrow lk"><label>Channel naam</label><input class="ch-name" placeholder="Jaise Ten Sports" value="${esc(l.name)}"><label>Stream URL</label>${ed}</div>`;
+    $('mPreview').classList.add('hidden');
+    $('modal').classList.add('show'); navPush();
+    $('modal').querySelector('.sheet').scrollTop = 0;
+}
+function saveLink() {
+    const row = $('mFields').querySelector('.chrow.lk');
+    if (badKey(row)) { toast('ClearKey ka format kid:key hona chahiye (32 hex : 32 hex)', true); return; }
+    const spec = readStream(row);
+    if (!spec) { toast('Stream URL zaroori hai', true); return; }
+    const name = row.querySelector('.ch-name').value.replace(/\|/g, ' ').trim();
+    const it = state.events.data[linkEv], arr = getLinks(it);
+    if (linkIdx >= 0) arr[linkIdx] = { name, spec }; else arr.push({ name, spec });
+    setLinks(it, arr); state.events.dirty = true;
+    closeModal(); refreshUI();
+}
+$('lkList').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i, it = state.events.data[linkEv], arr = getLinks(it);
+    if (b.dataset.l === 'edit') openLinkModal(i);
+    if (b.dataset.l === 'move') {
+        $('mvTitle').textContent = 'Move ' + (arr[i].name || ('Link ' + (i + 1))) + ' Link';
+        $('mvCur').value = i + 1; $('mvNew').value = ''; $('moveModal').dataset.i = i;
+        $('moveModal').classList.add('show');
+    }
+    if (b.dataset.l === 'del') {
+        if (await askConfirm('"' + (arr[i].name || ('Link ' + (i + 1))) + '" delete karna hai?')) {
+            arr.splice(i, 1); setLinks(it, arr); state.events.dirty = true; refreshUI();
+        }
+    }
+});
+$('mvNo').onclick = () => $('moveModal').classList.remove('show');
+$('mvYes').onclick = () => {
+    const it = state.events.data[linkEv], arr = getLinks(it), i = +$('moveModal').dataset.i, n = parseInt($('mvNew').value, 10);
+    if (!n || n < 1 || n > arr.length) { toast('New Position 1 se ' + arr.length + ' ke beech ho', true); return; }
+    arr.splice(n - 1, 0, arr.splice(i, 1)[0]);
+    setLinks(it, arr); state.events.dirty = true;
+    $('moveModal').classList.remove('show'); refreshUI();
+};
+$('btnAddLink').onclick = () => openLinkModal(-1);
+$('btnLinksBack').onclick = () => $('btnBack').click();
+// match ka card (pill / teams) dabane par bhi channels khulein
+$('list').addEventListener('click', e => {
+    if (e.target.closest('button')) return;
+    const c = e.target.closest('.item.ev'); if (!c || current !== 'events') return;
+    if (e.target.closest('.body') || e.target.closest('.pill')) openLinks(+c.dataset.i);
+});
+
+/* ---------- modal ---------- */
+const UNIT_PH = {
+    startio: 'Optional (Start.io me App ID hi kaafi hai)',
+    admaven: 'AdMaven zone / unit ID',
+    unity: 'Placement ID (jaise Banner_Android, Interstitial_Android, Rewarded_Android)'
+};
+const fieldsOf = def => def.fields.filter(f => f.type !== 'channels');   // channels ab alag screen par
+function openModal(i) {
+    editIndex = i;
+    const def = COLLECTIONS[current];
+    const it = i >= 0 ? state[current].data[i] : {};
+    $('mTitle').textContent = (i >= 0 ? 'Edit' : 'Add') + ' — ' + def.label;
+    const toLocal = iso => { const d = new Date(iso); if (!iso || isNaN(d)) return ''; const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); };
+    modalMode = 'item';
+    $('mFields').innerHTML = fieldsOf(def).map(f => {
+        const cur = it[f.k] != null ? it[f.k] : (f.type === 'select' ? optV(f.opts[0]) : '');
+        let input;
+        if (f.type === 'select') input = `<select data-k="${f.k}">${f.opts.map(o => `<option value="${esc(optV(o))}" ${optV(o) === cur ? 'selected' : ''}>${esc(optT(o))}</option>`).join('')}</select>`;
+        else if (f.type === 'datetime') input = `<input type="datetime-local" data-k="${f.k}" value="${toLocal(cur)}">`;
+        else if (f.type === 'number') input = `<input type="number" inputmode="numeric" data-k="${f.k}" value="${esc(cur)}" placeholder="${esc(f.ph || '')}">`;
+        else if (f.type === 'stream') input = `<div class="ed" data-k="${f.k}">${streamEd(cur)}</div>`;
+        else if (f.type === 'channels') input = `<div class="ed chs" data-k="${f.k}">${channelsEd(cur)}</div><button type="button" class="btn small" data-act="addch" style="margin-top:8px;">+ Add channel</button>`;
+        else if (f.area) input = `<textarea data-k="${f.k}" placeholder="${esc(f.ph || '')}">${esc(cur)}</textarea>`;
+        else input = `<input data-k="${f.k}" value="${esc(cur)}" placeholder="${esc(f.ph || '')}">` + (IMG_KEY.test(f.k) ? UPL_HTML : '');
+        return `<label>${esc(f.l)}${f.req ? ' *' : ''}</label>` + input;
+    }).join('');
+    const imgField = fieldsOf(def).find(f => f.img);
+    $('mPreview').classList.toggle('hidden', !imgField);
+    if (imgField) {
+        const inp = $('mFields').querySelector(`[data-k="${imgField.k}"]`);
+        const upd = () => { $('mImg').src = inp.value || ''; };
+        inp.oninput = upd; upd();
+    }
+    if (current === 'ads') {            // network badalne par unit ID ka example badalta hai
+        const net = $('mFields').querySelector('[data-k="network"]'), uid = $('mFields').querySelector('[data-k="unitId"]');
+        const sync = () => { uid.placeholder = UNIT_PH[net.value] || ''; };
+        net.onchange = sync; sync();
+    }
+    $('modal').classList.add('show'); navPush();
+    $('modal').querySelector('.sheet').scrollTop = 0;
+}
+$('mFields').addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const box = $('mFields').querySelector('.chs');
+    if (b.dataset.act === 'addch') box.insertAdjacentHTML('beforeend', chRow('', ''));
+    if (b.dataset.act === 'rmch') { b.closest('.chrow').remove(); if (!box.querySelector('.chrow')) box.insertAdjacentHTML('beforeend', chRow('', '')); }
+});
+// full link pasted with |Referer=... -> split into the separate boxes
+$('mFields').addEventListener('change', e => {
+    const inp = e.target;
+    if (!inp.classList || !inp.classList.contains('sp-url') || inp.value.indexOf('|') < 0) return;
+    const box = inp.closest('.chrow') || inp.closest('.ed');
+    const o = parseSpec(inp.value);
+    const set = (c, v) => { const n = box.querySelector(c); if (n && v) n.value = v; };
+    inp.value = o.url; set('.sp-ref', o.referer); set('.sp-org', o.origin); set('.sp-ua', o.userAgent); set('.sp-key', o.clearKey);
+    const ex = box.querySelector('.sp-extra'); if (ex) ex.value = JSON.stringify(o.extra);
+    const d = box.querySelector('details'); if (d) d.open = true;
+    toast('Link ke headers alag boxes mein bhar diye gaye');
+});
+$('btnAdd').onclick = () => openModal(-1);
+$('mCancel').onclick = closeModal;
+$('mX').onclick = closeModal;
+$('mOk').onclick = () => {
+    if (modalMode === 'link') { saveLink(); return; }
+    const def = COLLECTIONS[current];
+    autoTeamFields();
+    const wasNew = editIndex < 0;
+    const obj = editIndex >= 0 ? { ...state[current].data[editIndex] } : { id: newId() };
+    if (badKey($('mFields'))) { toast('ClearKey ka format kid:key hona chahiye (32 hex : 32 hex)', true); return; }
+    for (const f of fieldsOf(def)) {
+        const el = $('mFields').querySelector(`[data-k="${f.k}"]`);
+        let v = f.type === 'stream' ? readStream(el) : f.type === 'channels' ? readChannels(el) : el.value.trim();
+        if (f.req && !v) { toast(f.l + ' zaroori hai', true); return; }
+        if (f.type === 'datetime' && v) v = new Date(v).toISOString();
+        if (f.type === 'number' && v !== '' && !isNaN(Number(v))) v = Number(v);
+        if (v !== '' && v != null) obj[f.k] = v; else delete obj[f.k];
+    }
+    if (def.validate) { const err = def.validate(obj); if (err) { toast(err, true); return; } }
+    if (editIndex >= 0) state[current].data[editIndex] = obj; else state[current].data.push(obj);
+    state[current].dirty = true;
+    closeModal();
+    if (current === 'events' && wasNew) {          // naya match: seedha channels add karne ki screen
+        const ni = state.events.data.length - 1;
+        setTimeout(() => { linkEv = ni; view = 'links'; navPush(); refreshUI(); window.scrollTo(0, 0); }, 220);
+    }
+    refreshUI();
+};
+
+/* ---------- Push (OneSignal, GitHub Actions ke zariye) ---------- */
+function pushHist() { try { return JSON.parse(localStorage.getItem('sprtix_push_hist') || '[]'); } catch (e) { return []; } }
+function savePushHist(a) { try { localStorage.setItem('sprtix_push_hist', JSON.stringify(a.slice(0, 20))); } catch (e) {} }
+function setPushStatus(t, c) { const s = $('pushStatus'); s.textContent = t; s.className = 'status ' + (c || ''); }
+function renderPush() {
+    $('pushAppId').textContent = ONESIGNAL_APP_ID;
+    const h = pushHist();
+    $('pushHist').innerHTML = h.length ? h.map(x => `<div class="item"><div class="info"><div class="nm">${esc(x.title)}</div><div class="sb">${esc(new Date(x.t).toLocaleString())} • ${esc(x.status)}${x.run ? ` • <a class="hlink" href="${esc(x.run)}" target="_blank">GitHub run</a>` : ''}</div></div></div>`).join('') : '<div class="empty">Abhi koi push nahi bheja gaya</div>';
+}
+function dispatchError(status, msg) {
+    if (status === 404) return 'send-push.yml file repo me nahi hai (ya repo/branch ghalat hai). Pehle repo me .github/workflows/send-push.yml banayein.';
+    if (status === 403) return 'Token ko "Actions: Read and write" permission chahiye. GitHub me token edit karke permission dein.';
+    if (status === 422) return 'Workflow me workflow_dispatch nahi hai, ya branch ghalat hai.';
+    if (status === 401) return 'Token galat ya expire ho gaya hai.';
+    return 'Error ' + status + (msg ? ' - ' + msg : '');
+}
+async function sendPush() {
+    const title = $('pushTitle').value.trim(), message = $('pushMsg').value.trim();
+    const url = $('pushUrl').value.trim(), image = $('pushImg').value.trim();
+    if (!cfg.token) { toast('Pehle GitHub se Connect karein', true); return; }
+    if (!title || !message) { toast('Title aur Message dono zaroori hain', true); return; }
+    if (url && !/^https?:\/\//i.test(url)) { toast('Open URL http:// ya https:// se shuru hona chahiye', true); return; }
+    if (image && !/^https?:\/\//i.test(image)) { toast('Image link http:// ya https:// se shuru hona chahiye', true); return; }
+    if (!(await askConfirm('Ye push SAB users ko jayega. Bhejna hai?'))) return;
+    $('btnPush').disabled = true;
+    setPushStatus('GitHub ko request bhej raha hoon...', '');
+    const t0 = Date.now();
+    try {
+        const r = await fetch(repoApi('actions/workflows/' + PUSH_WORKFLOW + '/dispatches'), {
+            method: 'POST', headers: { ...headers(), 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ref: cfg.branch, inputs: { title, message, url, image } })
+        });
+        if (r.status !== 204 && r.status !== 200) {
+            let m = ''; try { m = (await r.json()).message || ''; } catch (e) {}
+            throw new Error(dispatchError(r.status, m));
+        }
+        const hist = pushHist();
+        const entry = { t: t0, title, status: 'GitHub ko request bhej di', run: '' };
+        hist.unshift(entry); savePushHist(hist); renderPush();
+        setPushStatus('Request chali gayi. GitHub Actions ka nateeja dekh raha hoon...', '');
+        await sleep(8000);
+        let run = null;
+        for (let n = 0; n < 8; n++) {
+            const rr = await fetch(repoApi('actions/workflows/' + PUSH_WORKFLOW + '/runs?event=workflow_dispatch&per_page=5&t=' + Date.now()), { headers: headers(), cache: 'no-store' });
+            if (rr.ok) {
+                const j = await rr.json();
+                run = (j.workflow_runs || []).find(x => new Date(x.created_at).getTime() >= t0 - 60000) || null;
+                if (run) {
+                    entry.run = run.html_url;
+                    if (run.status === 'completed') break;
+                    entry.status = run.status === 'queued' ? 'Line me hai...' : 'Chal raha hai...';
+                    setPushStatus(entry.status, '');
+                }
+            }
+            await sleep(6000);
+        }
+        if (!run) entry.status = 'Run nahi mila, GitHub Actions page khud dekhein';
+        else if (run.status !== 'completed') entry.status = 'Abhi chal raha hai, thori der baad GitHub run dekhein';
+        else if (run.conclusion === 'success') entry.status = '✔ Push bhej diya gaya';
+        else entry.status = '✖ Fail hua (GitHub run kholen: secret ONESIGNAL_REST_API_KEY ya key check karein)';
+        savePushHist(hist); renderPush();
+        const ok = run && run.conclusion === 'success';
+        setPushStatus(entry.status, ok ? 'ok' : (run && run.status === 'completed' ? 'err' : ''));
+        if (ok) { $('pushTitle').value = ''; $('pushMsg').value = ''; $('pushUrl').value = ''; $('pushImg').value = ''; toast('Push bhej diya gaya ✔'); }
+    } catch (e) {
+        setPushStatus(e.message, 'err'); toast(e.message, true);
+    }
+    $('btnPush').disabled = false;
+}
+$('btnPush').onclick = sendPush;
+
+/* ---------- connect ---------- */
+function saveCfg() {
+    const toSave = { ...cfg }; if (!$('cRemember').checked) toSave.token = '';
+    localStorage.setItem('sprtix_admin_cfg', JSON.stringify(toSave));
+}
+function canRemember() {
+    try { localStorage.setItem('sprtix_probe', '1'); const ok = localStorage.getItem('sprtix_probe') === '1'; localStorage.removeItem('sprtix_probe'); return ok; } catch (e) { return false; }
+}
+function openEditor() {
+    saveCfg();
+    $('dataLink').textContent = 'App is link se data padhti hai: ' + rawBase() + '  (app ki index.html mein GH_USER, GH_REPO, GH_BRANCH bhi yahi hone chahiye)';
+    $('connectCard').classList.add('hidden');
+    $('connBar').classList.remove('hidden');
+    $('editor').classList.remove('hidden');
+    current = 'events'; view = 'home';
+    refreshUI();
+}
+// auto = true: page khulte hi saved token se (cache se foran khulta hai, GitHub peeche se taaza hota hai)
+async function connect(auto) {
+    cfg = { owner: $('cOwner').value.trim(), repo: $('cRepo').value.trim(), branch: $('cBranch').value.trim() || 'main', folder: $('cFolder').value.trim() || 'data', token: $('cToken').value.trim() };
+    if (!cfg.owner || !cfg.repo || !cfg.token) { setConn('Username, repo aur token teeno chahiye', 'err'); return; }
+    $('btnConnect').disabled = true;
+    try {
+        const cached = auto ? readCache() : null;
+        if (cached && cached.cols && Object.keys(cached.cols).length) {
+            ORDER.forEach(n => { const c = cached.cols[n]; state[n] = c ? { data: c.data, sha: c.sha, dirty: false } : emptyState(n); });
+            openEditor();                       // foran khul gaya, intezar nahi
+            syncAll();                          // peeche se GitHub se taaza (parallel)
+            return;
+        }
+        setConn('Connect ho raha hai...', '');
+        const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, { headers: headers() });
+        if (!r.ok) throw new Error(await errText(r));
+        const repo = await r.json();
+        if (repo.permissions && repo.permissions.push === false) throw new Error('Is token ko is repo mein write permission nahi hai');
+        ORDER.forEach(n => { state[n] = emptyState(n); });
+        setConn('Files load ho rahi hain...', '');
+        const failed = await (openEditor(), syncAll());
+        if (failed && failed.length === ORDER.length) throw new Error(failed[0]);
+        setConn('Connected ✔  ' + cfg.owner + '/' + cfg.repo + ' (' + cfg.branch + ')' + (canRemember() ? '' : '  — is browser me token yaad nahi rehta, GitHub Pages / app wale Admin se kholein'), 'ok');
+    } catch (e) {
+        $('editor').classList.add('hidden'); $('connBar').classList.add('hidden'); $('connectCard').classList.remove('hidden');
+        setConn('Error: ' + e.message, 'err');
+    }
+    $('btnConnect').disabled = false;
+}
+function setConn(t, c) { const s = $('connStatus'); s.textContent = t; s.className = 'status ' + c; }
+$('btnConnect').onclick = () => connect(false);
+$('btnLogout').onclick = () => {
+    try { localStorage.removeItem(cacheKey()); } catch (e) {}
+    cfg.token = ''; $('cToken').value = ''; saveCfg(); $('editor').classList.add('hidden'); $('connBar').classList.add('hidden'); $('connectCard').classList.remove('hidden'); state = {};
+    setConn('Token hata diya gaya', ''); view = 'home'; document.body.classList.remove('in-tab', 'show-act');
+};
+$('btnShowConn').onclick = () => $('connectCard').classList.toggle('hidden');
+$('btnSyncAll').onclick = async () => {
+    if (Object.values(state).some(s => s && s.dirty) && !(await askConfirm('Unsaved changes rahengi, sirf GitHub ka naya data aayega. Sync karein?'))) return;
+    await syncAll(); toast('GitHub se taaza ho gaya');
+};
+$('btnSave').onclick = saveAllDirty;
+$('btnReload').onclick = async () => {
+    if (state[current].dirty && !(await askConfirm('Aapke unsaved changes ud jayenge. Reload karein?'))) return;
+    try { await loadCollection(current); refreshUI(); toast('GitHub se load ho gaya'); } catch (e) { toast(e.message, true); }
+};
+$('btnReloadSettings').onclick = $('btnReload').onclick;
+
+/* ---------- Firebase import ---------- */
+$('btnImport').onclick = async () => {
+    const base = $('fbUrl').value.trim().replace(/\/$/, '');
+    if (!base) return;
+    if (!(await askConfirm('Is se abhi ka sab data Firebase wale data se badal jayega (GitHub par tab tak save nahi hota jab tak aap Save na dabayein). Continue?'))) return;
+    $('btnImport').disabled = true;
+    try {
+        let count = 0;
+        for (const n of IMPORT_ORDER) {
+            const r = await fetch(`${base}/${n}.json`);
+            if (!r.ok) throw new Error(n + ': ' + r.status + ' (database rules / URL check karein)');
+            const v = await r.json();
+            if (v == null) continue;
+            if (COLLECTIONS[n].single) state[n].data = { ...v };
+            else {
+                const arr = Array.isArray(v) ? v.filter(Boolean).map((x, i) => ({ id: 'i' + i, ...x })) : Object.entries(v).map(([k, x]) => ({ id: k, ...x }));
+                state[n].data = arr; count += arr.length;
+            }
+            state[n].dirty = true;
+        }
+        refreshUI();
+        toast(count + ' items import hue. Ab "Save to GitHub" dabayein.');
+    } catch (e) { toast('Import error: ' + e.message, true); }
+    $('btnImport').disabled = false;
+};
+
+// sirf laal nishan (dirty dot) badalta hai, tabs ko dobara nahi banata
+// (warna field se tab par tap karte waqt pehla tap zaya ho jata tha)
+function updateDirtyDots() {
+    $('tabs').querySelectorAll('.tab').forEach(t => {
+        const dirty = !!(state[t.dataset.n] && state[t.dataset.n].dirty);
+        const dot = t.querySelector('.dirty');
+        if (dirty && !dot) { const s = document.createElement('span'); s.className = 'dirty'; t.appendChild(s); }
+        else if (!dirty && dot) dot.remove();
+    });
+}
+const onSingleInput = () => {
+    if (!SINGLES[current]) return;
+    readSingle(current); updateDirtyDots(); updateSaveBar();
+    if (current === 'loading') updateLoadingPreview();
+};
+$('settingsFields').addEventListener('input', onSingleInput);
+$('settingsFields').addEventListener('change', onSingleInput);
+
+window.addEventListener('beforeunload', e => {
+    if (Object.values(state).some(s => s.dirty)) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ---------- start ---------- */
+/* ============ Match Picker + team auto-fill ============ */
+const cleanText = x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim();
+function isPlaceholderLogo(u) { return /cricapi\.com\/img\/|icon512/i.test(String(u || '')); }
+var TEAM_ALIAS = { ind: 'India', aus: 'Australia', pak: 'Pakistan', eng: 'England', sa: 'South Africa', rsa: 'South Africa', nz: 'New Zealand',
+    sl: 'Sri Lanka', ban: 'Bangladesh', wi: 'West Indies', afg: 'Afghanistan', zim: 'Zimbabwe', ire: 'Ireland', nep: 'Nepal' };
+function h32(s) { var h = 0; s = String(s); for (var i = 0; i < s.length; i++)
+    h = (h * 31 + s.charCodeAt(i)) >>> 0; return h.toString(36); }
+// "INDIA" / "india" / " India  [IND] " / "Ind"  ->  "India"
+function fixTeamName(n) {
+    n = cleanText(String(n == null ? '' : n).replace(/\[[^\]]*\]/g, ' '));
+    if (!n)
+        return '';
+    if (/^(tbc|tba|tbd)$/i.test(n))
+        return 'TBA';
+    if (TEAM_ALIAS[n.toLowerCase()])
+        return TEAM_ALIAS[n.toLowerCase()];
+    if ((n === n.toUpperCase() && n.length > 4) || n === n.toLowerCase()) {
+        n = n.toLowerCase().replace(/(^|[\s\-'.])([a-z])/g, function (m, p, c) { return p + c.toUpperCase(); });
+    }
+    return n;
+}
+function apiTime(s) {
+    if (s == null || s === '')
+        return NaN;
+    if (typeof s === 'number')
+        return s < 1e12 ? s * 1000 : s;
+    s = String(s).trim().replace(' ', 'T');
+    if (/^\d{4}-\d\d-\d\d$/.test(s))
+        s += 'T00:00:00Z';
+    else if (!/(z|[+-]\d\d:?\d\d)$/i.test(s))
+        s += 'Z';
+    return Date.parse(s);
+}
+function mkApiEvent(o) {
+    var e = {
+        id: 'api_' + o.id, sport: cleanText(o.sport || 'other').toLowerCase(),
+        league: cleanText(o.league), leagueLogo: o.leagueLogo || '',
+        t1: { name: fixTeamName(o.n1) || 'TBA', logo: isPlaceholderLogo(o.l1) ? '' : (o.l1 || ''), short: cleanText(o.sh1).slice(0, 4) }, t2: { name: fixTeamName(o.n2) || 'TBA', logo: isPlaceholderLogo(o.l2) ? '' : (o.l2 || ''), short: cleanText(o.sh2).slice(0, 4) },
+        startMs: o.startMs, durMs: o.durMs || 6 * 3600000, manual: o.state || 'upcoming', hot: false, channels: [], api: true,
+        score1: o.s1 || '', score2: o.s2 || '', note: cleanText(o.note)
+    };
+    e.title = e.t1.name + ' vs ' + e.t2.name;
+    e.search = (e.t1.name + ' ' + e.t2.name + ' ' + e.league + ' ' + e.sport).toLowerCase();
+    return e;
+}
+function cricScore(m, name, short) {
+    var nm = cleanText(name).toLowerCase(), sh = cleanText(short).toLowerCase();
+    return (m.score || []).filter(function (s) {
+        var inn = String(s.inning || '').toLowerCase();
+        return (nm && inn.indexOf(nm) === 0) || (sh && inn.indexOf(sh) === 0);
+    }).map(function (s) { return s.r + '/' + s.w + (s.o != null ? ' (' + s.o + ')' : ''); }).join(' & ');
+}
+function parseCricApi(j) {
+    return (j.data || []).filter(function (m) { return m && m.id; }).map(function (m) {
+        var info = m.teamInfo || [], names = m.teams || [], n1, n2;
+        if (names.length >= 2) {
+            n1 = names[0];
+            n2 = names[1];
+        }
+        else if (info.length >= 2) {
+            n1 = info[0].name;
+            n2 = info[1].name;
+        }
+        else {
+            var p = String(m.name || '').split(',')[0].split(/\s+vs\.?\s+/i);
+            n1 = p[0];
+            n2 = p[1];
+        }
+        var l1 = '', l2 = '', sh1 = '', sh2 = '';
+        info.forEach(function (ti) {
+            var k = cleanText(ti.name).toLowerCase();
+            if (k === cleanText(n1).toLowerCase()) {
+                l1 = ti.img || '';
+                sh1 = ti.shortname || '';
+            }
+            else if (k === cleanText(n2).toLowerCase()) {
+                l2 = ti.img || '';
+                sh2 = ti.shortname || '';
+            }
+        });
+        var nm = String(m.name || ''), c = nm.indexOf(',');
+        var type = String(m.matchType || '').toLowerCase();
+        var state = m.matchEnded ? 'finished' : (m.matchStarted ? 'live' : 'upcoming');
+        return mkApiEvent({
+            id: m.id, sport: 'cricket', n1: n1, n2: n2, l1: l1, l2: l2, sh1: sh1, sh2: sh2,
+            league: (c > -1 ? nm.slice(c + 1) : '') || String(m.matchType || '').toUpperCase(),
+            startMs: apiTime(m.dateTimeGMT || m.date), state: state,
+            durMs: type === 'test' ? 120 * 3600000 : (type === 'odi' ? 9 * 3600000 : 4.5 * 3600000),
+            s1: cricScore(m, n1, sh1), s2: cricScore(m, n2, sh2), note: state === 'upcoming' ? m.venue : m.status
+        });
+    });
+}
+function fdState(s) { s = String(s || '').toUpperCase(); return /IN_PLAY|PAUSED|LIVE/.test(s) ? 'live' : (/FINISHED|AWARDED/.test(s) ? 'finished' : 'upcoming'); }
+function parseFootballData(j) {
+    return (j.matches || []).filter(function (m) { return m && m.id; }).map(function (m) {
+        var ft = (m.score && m.score.fullTime) || {}, st = fdState(m.status);
+        return mkApiEvent({
+            id: m.id, sport: 'football', n1: m.homeTeam && (m.homeTeam.name || m.homeTeam.shortName), n2: m.awayTeam && (m.awayTeam.name || m.awayTeam.shortName),
+            l1: m.homeTeam && m.homeTeam.crest, l2: m.awayTeam && m.awayTeam.crest,
+            league: m.competition && m.competition.name, leagueLogo: m.competition && m.competition.emblem,
+            startMs: apiTime(m.utcDate), state: st, durMs: 3 * 3600000,
+            s1: st !== 'upcoming' && ft.home != null ? String(ft.home) : '', s2: st !== 'upcoming' && ft.away != null ? String(ft.away) : ''
+        });
+    });
+}
+function parseApiFootball(j) {
+    return (j.response || []).filter(function (m) { return m && m.fixture; }).map(function (m) {
+        var sh = String((m.fixture.status && m.fixture.status.short) || '').toUpperCase();
+        var st = /^(1H|HT|2H|ET|BT|P|LIVE|INT)$/.test(sh) ? 'live' : (/^(FT|AET|PEN|AWD|WO)$/.test(sh) ? 'finished' : 'upcoming');
+        var g = m.goals || {}, t = m.teams || {}, lg = m.league || {};
+        return mkApiEvent({
+            id: m.fixture.id, sport: 'football', n1: t.home && t.home.name, n2: t.away && t.away.name, l1: t.home && t.home.logo, l2: t.away && t.away.logo,
+            league: lg.name, leagueLogo: lg.logo, startMs: apiTime(m.fixture.date), state: st, durMs: 3 * 3600000,
+            s1: st !== 'upcoming' && g.home != null ? String(g.home) : '', s2: st !== 'upcoming' && g.away != null ? String(g.away) : ''
+        });
+    });
+}
+function parseSportsDb(j) {
+    return (j.events || j.event || []).filter(function (m) { return m && m.idEvent; }).map(function (m) {
+        var stx = String(m.strStatus || ''), has = m.intHomeScore != null && m.intHomeScore !== '';
+        var st = /finish|^ft$|final|aet|pen/i.test(stx) ? 'finished' : (/not started|^ns$|postponed|cancel|^$/i.test(stx) && !has ? 'upcoming' : (has ? 'live' : 'upcoming'));
+        return mkApiEvent({
+            id: m.idEvent, sport: m.strSport || 'other', n1: m.strHomeTeam, n2: m.strAwayTeam, l1: m.strHomeTeamBadge, l2: m.strAwayTeamBadge, leagueLogo: m.strLeagueBadge,
+            league: m.strLeague, startMs: apiTime(m.strTimestamp || (m.dateEvent ? m.dateEvent + 'T' + (m.strTime || '00:00:00') : '')),
+            state: st, durMs: 3 * 3600000, s1: has ? String(m.intHomeScore) : '', s2: has && m.intAwayScore != null ? String(m.intAwayScore) : ''
+        });
+    });
+}
+function parseMatchApi(j) {
+    if (!j || typeof j !== 'object')
+        return [];
+    if (j.status === 'failure')
+        throw new Error('API said: ' + (j.reason || 'failure'));
+    if (Array.isArray(j.data))
+        return parseCricApi(j);
+    if (Array.isArray(j.matches))
+        return parseFootballData(j);
+    if (Array.isArray(j.response))
+        return parseApiFootball(j);
+    if (Array.isArray(j.events) || Array.isArray(j.event))
+        return parseSportsDb(j);
+    return [];
+}
+
+Object.assign(TEAM_ALIAS, { bd: 'Bangladesh', can: 'Canada', ned: 'Netherlands', sco: 'Scotland', nam: 'Namibia', ken: 'Kenya', uga: 'Uganda', png: 'Papua New Guinea',
+    hk: 'Hong Kong', sgp: 'Singapore', sin: 'Singapore', usa: 'USA', us: 'USA', ger: 'Germany', fra: 'France', esp: 'Spain', ita: 'Italy', por: 'Portugal', bra: 'Brazil',
+    arg: 'Argentina', bel: 'Belgium', cro: 'Croatia', mex: 'Mexico', jpn: 'Japan', kor: 'South Korea', ksa: 'Saudi Arabia', qat: 'Qatar', tur: 'Turkey', swe: 'Sweden',
+    nor: 'Norway', den: 'Denmark', sui: 'Switzerland', aut: 'Austria', pol: 'Poland', mar: 'Morocco', egy: 'Egypt', nga: 'Nigeria', gha: 'Ghana', sen: 'Senegal',
+    afg: 'Afghanistan', zim: 'Zimbabwe', ire: 'Ireland', nep: 'Nepal', uae: 'UAE', oma: 'Oman', mas: 'Malaysia', tha: 'Thailand', mdv: 'Maldives', bhu: 'Bhutan' });
+var FLAG_CODES = { india: 'in', pakistan: 'pk', 'sri lanka': 'lk', bangladesh: 'bd', australia: 'au', england: 'gb-eng', scotland: 'gb-sct', 'south africa': 'za',
+    'new zealand': 'nz', afghanistan: 'af', zimbabwe: 'zw', ireland: 'ie', nepal: 'np', uae: 'ae', 'united arab emirates': 'ae', usa: 'us', 'united states': 'us',
+    'united states of america': 'us', netherlands: 'nl', oman: 'om', namibia: 'na', canada: 'ca', kenya: 'ke', uganda: 'ug', 'papua new guinea': 'pg', 'hong kong': 'hk',
+    singapore: 'sg', malaysia: 'my', italy: 'it', germany: 'de', denmark: 'dk', jersey: 'je', guernsey: 'gg', 'saudi arabia': 'sa', qatar: 'qa', kuwait: 'kw', bahrain: 'bh',
+    myanmar: 'mm', thailand: 'th', japan: 'jp', china: 'cn', tanzania: 'tz', nigeria: 'ng', ghana: 'gh', malawi: 'mw', rwanda: 'rw', botswana: 'bw', mozambique: 'mz',
+    zambia: 'zm', 'sierra leone': 'sl', 'cayman islands': 'ky', bermuda: 'bm', argentina: 'ar', brazil: 'br', chile: 'cl', peru: 'pe', mexico: 'mx', 'costa rica': 'cr',
+    panama: 'pa', spain: 'es', france: 'fr', portugal: 'pt', belgium: 'be', austria: 'at', switzerland: 'ch', sweden: 'se', norway: 'no', finland: 'fi', romania: 'ro',
+    bulgaria: 'bg', serbia: 'rs', greece: 'gr', turkey: 'tr', cyprus: 'cy', malta: 'mt', gibraltar: 'gi', israel: 'il', 'czech republic': 'cz', hungary: 'hu',
+    'isle of man': 'im', estonia: 'ee', latvia: 'lv', lithuania: 'lt', croatia: 'hr', luxembourg: 'lu', maldives: 'mv', bhutan: 'bt', indonesia: 'id', philippines: 'ph',
+    vietnam: 'vn', cambodia: 'kh', 'south korea': 'kr', iran: 'ir', 'saudi': 'sa', egypt: 'eg', morocco: 'ma', lesotho: 'ls', eswatini: 'sz', seychelles: 'sc' };
+// "Pak" -> {name: Pakistan, logo: flag}   "Ind" -> India   "INDIA WOMEN" -> India Women (+ India flag)
+function teamAuto(raw) {
+    const n = cleanText(raw);
+    if (!n) return null;
+    const key = n.toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const alias = TEAM_ALIAS[key];
+    let name = alias || n;
+    const base = cleanText(name.toLowerCase().replace(/\b(women'?s?|woman|men'?s?|u-?\d+|under[\s-]?\d+|emerging|academy|xi|a)\b/g, ' ').replace(/[^a-z ]/g, ' '));
+    const code = FLAG_CODES[base];
+    if (!alias && !code) return null;
+    if (!alias) name = fixTeamName(n);
+    return { name: name, logo: code ? 'https://flagcdn.com/w80/' + code + '.png' : '' };
+}
+function autoTeamFields() {
+    if (current !== 'events' && current !== 'matchEdits') return;
+    const box = $('mFields');
+    if (!box) return;
+    ['team1', 'team2'].forEach(k => {
+        const el = box.querySelector(`[data-k="${k}"]`);
+        if (!el || !el.value.trim()) return;
+        const r = teamAuto(el.value);
+        if (!r) return;
+        el.value = r.name;
+        const lg = box.querySelector(`[data-k="${k}Logo"]`);
+        if (lg && r.logo && (!lg.value.trim() || /^https:\/\/flagcdn\.com\//.test(lg.value.trim()))) lg.value = r.logo;
+    });
+}
+document.addEventListener('change', e => {
+    const el = e.target;
+    if (el && el.closest && el.closest('#mFields') && /^team[12]$/.test(el.dataset.k || '')) autoTeamFields();
+});
+
+/* ---- Sofascore-style answer (events[] with homeTeam / awayTeam / tournament / startTimestamp) ---- */
+function pkDeepEvents(node, ctx, out, depth) {
+    if (!node || typeof node !== 'object' || depth > 6) return;
+    if (Array.isArray(node)) { node.forEach(x => pkDeepEvents(x, ctx, out, depth + 1)); return; }
+    if (node.homeTeam && node.awayTeam && node.id) { out.push({ e: node, ctx: ctx }); return; }
+    const c = (node.uniqueTournament || node.category || (node.tournament && typeof node.tournament === 'object')) ? node : ctx;
+    Object.keys(node).forEach(k => { const v = node[k]; if (v && typeof v === 'object') pkDeepEvents(v, c, out, depth + 1); });
+}
+function parseSofascore(j) {
+    const found = [];
+    pkDeepEvents(j, null, found, 0);
+    const img = (k, id) => id ? 'https://api.sofascore.app/api/v1/' + k + '/' + id + '/image' : '';
+    return found.map(({ e, ctx }) => {
+        const t = String((e.status && e.status.type) || '').toLowerCase();
+        const st = t === 'inprogress' ? 'live' : (t === 'finished' ? 'finished' : 'upcoming');
+        const tour = (e.tournament && typeof e.tournament === 'object' ? e.tournament : (ctx && ctx.tournament && typeof ctx.tournament === 'object' ? ctx.tournament : ctx)) || {};
+        const ut = tour.uniqueTournament || ctx && ctx.uniqueTournament || {};
+        const sp = (tour.category && tour.category.sport && tour.category.sport.slug) || (ctx && ctx.category && ctx.category.sport && ctx.category.sport.slug) || e.sport || 'other';
+        const hs = e.homeScore && (e.homeScore.display != null ? e.homeScore.display : e.homeScore.current);
+        const as = e.awayScore && (e.awayScore.display != null ? e.awayScore.display : e.awayScore.current);
+        return mkApiEvent({
+            id: e.id, sport: sp, n1: e.homeTeam.name || e.homeTeam.shortName, n2: e.awayTeam.name || e.awayTeam.shortName,
+            l1: img('team', e.homeTeam.id), l2: img('team', e.awayTeam.id), league: ut.name || tour.name, leagueLogo: img('unique-tournament', ut.id),
+            startMs: e.startTimestamp ? e.startTimestamp * 1000 : NaN, state: st, durMs: 3 * 3600000,
+            s1: st !== 'upcoming' && hs != null ? String(hs) : '', s2: st !== 'upcoming' && as != null ? String(as) : ''
+        });
+    });
+}
+function pkGeneric(j) {
+    const out = [], seen = new Set();
+    const nm = v => v == null ? '' : (typeof v === 'string' ? v : (v.name || v.shortName || v.short_name || v.title || v.team_name || v.teamName || ''));
+    const pic = v => (v && typeof v === 'object') ? (v.logo || v.image || v.badge || v.img || v.crest || v.flag || '') : '';
+    const txt = v => v == null ? '' : (typeof v === 'string' ? v : cleanText([v.type, v.short, v.long, v.description, v.name, v.state].filter(Boolean).join(' ')));
+    const pairs = [['homeTeam', 'awayTeam'], ['home_team', 'away_team'], ['home', 'away'], ['team1', 'team2'], ['team_a', 'team_b'], ['teamA', 'teamB'], ['localteam', 'visitorteam'],
+        ['strHomeTeam', 'strAwayTeam'], ['hometeam', 'awayteam'], ['participant1', 'participant2'], ['homeName', 'awayName'], ['team_home', 'team_away']];
+    const timeOf = o => {
+        const c = [o.startTimestamp, o.start_timestamp, o.timestamp, o.start_time, o.startTime, o.start, o.utcDate, o.commence_time, o.kickoff, o.kick_off, o.dateTimeGMT, o.strTimestamp,
+            o.fixture && o.fixture.date, o.date && o.time ? o.date + 'T' + o.time : '', o.dateEvent && o.strTime ? o.dateEvent + 'T' + o.strTime : '', o.date, o.dateEvent, o.datetime];
+        for (const x of c) { const t = apiTime(x); if (!isNaN(t)) return t; }
+        return NaN;
+    };
+    const walk = (o, d, ctx) => {
+        if (!o || typeof o !== 'object' || d > 7) return;
+        if (Array.isArray(o)) { o.forEach(x => walk(x, d + 1, ctx)); return; }
+        let a = null, b = null;
+        for (const [x, y] of pairs) if (o[x] != null && o[y] != null && nm(o[x]) && nm(o[y])) { a = o[x]; b = o[y]; break; }
+        if (!a && Array.isArray(o.teams) && o.teams.length === 2 && nm(o.teams[0]) && nm(o.teams[1])) { a = o.teams[0]; b = o.teams[1]; }
+        if (!a && Array.isArray(o.competitors) && o.competitors.length === 2 && nm(o.competitors[0]) && nm(o.competitors[1])) { a = o.competitors[0]; b = o.competitors[1]; }
+        if (a && b) {
+            const id = o.id || o.idEvent || o.match_id || o.matchId || o.game_id || (o.fixture && o.fixture.id) || (nm(a) + nm(b) + timeOf(o));
+            if (seen.has(id)) return;
+            seen.add(id);
+            const lgv = o.league || o.competition || o.tournament || o.series || o.strLeague || (ctx && (ctx.league || ctx.competition || ctx.tournament || ctx.name));
+            const st = txt(o.status || o.state || o.match_status || o.strStatus).toLowerCase();
+            const state = /live|inplay|in play|in_play|progress|1h|2h|ht|ongoing/.test(st) ? 'live' : (/finish|ended|final|\bft\b|complete|result/.test(st) ? 'finished' : 'upcoming');
+            out.push(mkApiEvent({ id: id, sport: txt(o.sport || o.strSport || (ctx && ctx.sport) || 'other'), n1: nm(a), n2: nm(b), l1: pic(a) || o.strHomeTeamBadge || '', l2: pic(b) || o.strAwayTeamBadge || '',
+                league: lg(lgv), leagueLogo: pic(lgv) || o.strLeagueBadge || '', startMs: timeOf(o), state: state, durMs: 3 * 3600000 }));
+            return;
+        }
+        const c = (o.league || o.competition || o.tournament) ? o : ctx;
+        Object.keys(o).forEach(k => { const v = o[k]; if (v && typeof v === 'object') walk(v, d + 1, c); });
+    };
+    const lg = v => v == null ? '' : (typeof v === 'string' ? v : (v.name || v.title || ''));
+    walk(j, 0, null);
+    return out;
+}
+function pkParse(j) {
+    const probe = []; pkDeepEvents(j, null, probe, 0);
+    if (probe.length) return parseSofascore(j);   // Sofascore-style (homeTeam / awayTeam)
+    let known = [];
+    try { known = parseMatchApi(j); } catch (e) { if (/API said/.test(e.message)) throw e; }
+    return known.length ? known : pkGeneric(j);    // last try: look for any two-team match rows in the answer
+}
+function pairKey(e) { const n = x => String(x).toLowerCase().replace(/[^a-z0-9]/g, ''); return [n(e.t1.name), n(e.t2.name)].sort().join('|'); }
+const PK_KEY = 'sprtix_pk_api';
+const PK_PRESETS = [
+    { t: 'TheSportsDB - free, bina key, kayi sports (pehle ye try karein)', url: 'https://www.thesportsdb.com/api/v1/json/3/eventsday.php?d={date}&s={sportdb}' },
+    { t: 'API-Football (RapidAPI) - football', url: 'https://api-football-v1.p.rapidapi.com/v3/fixtures?date={date} | x-rapidapi-key=YOUR_KEY | x-rapidapi-host=api-football-v1.p.rapidapi.com' },
+    { t: 'CricketData (cricapi) - cricket', url: 'https://api.cricapi.com/v1/matches?apikey=YOUR_KEY&offset=0' },
+    { t: 'Sofascore - scheduled tournaments (403 aa sakta hai)', url: 'https://www.sofascore.com/api/v1/sport/{sport}/scheduled-tournaments/{date}/page/{page}' },
+    { t: 'Sofascore - scheduled events (403 aa sakta hai)', url: 'https://www.sofascore.com/api/v1/sport/{sport}/scheduled-events/{date}' }
+];
+// [value, label, sofascore slug, TheSportsDB name]
+const PK_SPORTS = [['all', 'All sports', 'football', 'Soccer'], ['cricket', 'Cricket', 'cricket', 'Cricket'], ['football', 'Football', 'football', 'Soccer'], ['basketball', 'Basketball', 'basketball', 'Basketball'],
+    ['tennis', 'Tennis', 'tennis', 'Tennis'], ['hockey', 'Hockey', 'ice-hockey', 'Ice Hockey'], ['baseball', 'Baseball', 'baseball', 'Baseball'], ['rugby', 'Rugby', 'rugby', 'Rugby'],
+    ['volleyball', 'Volleyball', 'volleyball', 'Volleyball'], ['motorsport', 'Motorsport', 'motorsport', 'Motorsport'], ['boxing', 'Boxing', 'boxing', 'Boxing'], ['golf', 'Golf', 'golf', 'Golf']];
+const PK = { items: [], sel: new Set(), ready: false, busy: false };
+function pkSport(x) {
+    x = String(x || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (x === 'soccer' || x === 'football') return 'football';
+    if (x === 'icehockey' || x === 'hockey') return 'hockey';
+    return SPORTS.indexOf(x) > -1 ? x : 'other';
+}
+function pkDateStr(d) { const p = n => String(n).padStart(2, '0'); d = d || new Date(); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+async function pkFetch(spec) {
+    const parts = spec.split('|'), url = parts[0].trim(), headers = {};
+    parts.slice(1).forEach(p => { const i = p.indexOf('='); if (i > 0) headers[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
+    const hasH = Object.keys(headers).length > 0;
+    const asJson = r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+    try {
+        return await fetch(url, hasH ? { headers } : {}).then(asJson);
+    } catch (err) {
+        if (/^HTTP \d+/.test(err && err.message)) throw new Error(err.message + ' - website ne khud request rok di (Sofascore jaisi sites automatic requests block karti hain). Doosra source chunein, jaise TheSportsDB.');
+        const proxy = String((state.settings && state.settings.data && state.settings.data.proxyUrl) || '').trim();
+        if (!proxy) throw new Error((err && err.message) + ' (browser ne rok diya - Settings mein Stream proxy URL daalein ya RapidAPI jaisa CORS wala link use karein)');
+        return await fetch(proxy + (proxy.indexOf('?') > -1 ? '&' : '?') + 'url=' + encodeURIComponent(url) + (hasH ? '&h=' + encodeURIComponent(JSON.stringify(headers)) : '')).then(asJson);
+    }
+}
+function pkBuildUrl(spec, page) {
+    const sp = PK_SPORTS.find(x => x[0] === $('pkSport').value) || PK_SPORTS[0];
+    const date = $('pkDate').value || pkDateStr();
+    let u = spec.replace(/\{date\}/g, date).replace(/\{sportdb\}/g, encodeURIComponent(sp[3])).replace(/\{sport\}/g, sp[2]).replace(/\{page\}/g, page);
+    if (/sofascore\.(com|app)\/api\//.test(u)) {                              // pasted Sofascore link: category / date / page come from the screen
+        if ($('pkSport').value !== 'all') u = u.replace(/\/sport\/[a-z-]+\//, '/sport/' + sp[2] + '/');
+        u = u.replace(/\/\d{4}-\d{2}-\d{2}(?=\/|\?|$)/, '/' + date).replace(/\/page\/\d+/, '/page/' + page);
+    }
+    return u;
+}
+function pkNeedsFetch() { const v = $('pkApi').value; return /\{(date|sport|sportdb|page)\}/.test(v) || /sofascore\.(com|app)\/api\//.test(v); }
+async function pkRefresh() {
+    const spec = $('pkApi').value.trim();
+    if (!spec) { toast('Pehle API link daalein', true); return; }
+    try { localStorage.setItem(PK_KEY, spec); } catch (e) { }
+    if (/YOUR_KEY/.test(spec)) { $('pkStatus').textContent = 'Link mein YOUR_KEY ki jagah apni asli API key likhein.'; return; }
+    $('pkRaw').style.display = 'none';
+    PK.busy = true; $('pkStatus').textContent = 'Load ho raha hai...'; $('pkList').innerHTML = '<div class="hint" style="text-align:center;padding:30px 0;">Loading...</div>';
+    try {
+        const hasPage = /\{page\}|\/page\/\d+/.test(spec);
+        let items = [], page = 1, lastJson = null;
+        for (; page <= (hasPage ? 8 : 1); page++) {
+            const j = await pkFetch(pkBuildUrl(spec, page));
+            lastJson = j;
+            items = items.concat(pkParse(j));
+            $('pkStatus').textContent = 'Load ho raha hai... ' + items.length + ' matches';
+            if (!(j && j.hasNextPage)) break;
+        }
+        const seen = {};
+        items = items.filter(e => seen[e.id] ? false : (seen[e.id] = true));
+        items.forEach(e => [e.t1, e.t2].forEach(t => { if (!t.logo || isPlaceholderLogo(t.logo)) { const r = teamAuto(t.name); t.logo = r ? r.logo : ''; } }));
+        PK.items = items; PK.sel.clear();
+        $('pkStatus').textContent = items.length ? items.length + ' matches mile.' : (lastJson && lastJson.events === null ? 'Is din / is sport ka koi match nahi mila.' : 'Link load ho gaya lekin matches ka format samajh nahi aaya. Neeche ka text copy karke mujhe bhej dein.');
+        $('pkRaw').style.display = items.length || (lastJson && lastJson.events === null) ? 'none' : 'block';
+        $('pkRaw').value = items.length ? '' : JSON.stringify(lastJson).slice(0, 1800);
+    } catch (e) {
+        PK.items = [];
+        $('pkStatus').textContent = 'Load nahi hua: ' + (e && e.message ? e.message : e);
+    }
+    PK.busy = false;
+    renderPickerList();
+}
+function pkAdded(e) {
+    const k = pairKey(e);
+    return ((state.events && state.events.data) || []).some(x => {
+        const a = { t1: { name: x.team1 || '' }, t2: { name: x.team2 || '' } };
+        const ms = Date.parse(x.start);
+        return pairKey(a) === k && (isNaN(ms) || isNaN(e.startMs) || Math.abs(ms - e.startMs) < 36 * 3600000);
+    });
+}
+function pkLogo(t) { return t.logo ? `<img src="${esc(t.logo)}" loading="lazy" alt="" onerror="this.outerHTML='<i>${esc(String(t.short || t.name).slice(0, 3).toUpperCase())}</i>'">` : `<i>${esc(String(t.short || t.name).slice(0, 3).toUpperCase())}</i>`; }
+function renderPickerList() {
+    const sport = $('pkSport').value, q = $('pkSearch').value.trim().toLowerCase();
+    const sname = Object.fromEntries(PK_SPORTS.map(x => [x[0], x[1]]));
+    const order = { live: 0, upcoming: 1, finished: 2 };
+    const list = PK.items.filter(e => (sport === 'all' || pkSport(e.sport) === sport) && (!q || e.search.indexOf(q) > -1))
+        .sort((a, b) => (order[a.manual] - order[b.manual]) || ((a.startMs || 9e15) - (b.startMs || 9e15)));
+    $('pkList').innerHTML = list.length ? list.map(e => {
+        const added = pkAdded(e), sp = pkSport(e.sport);
+        const when = isNaN(e.startMs) ? '' : new Date(e.startMs).toLocaleString([], { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const score = (e.manual !== 'upcoming' && (e.score1 || e.score2)) ? ' ' + esc(e.score1) + ' - ' + esc(e.score2) : '';
+        return `<label class="pk-item ${added ? 'added' : ''}"><div class="pk-top">${e.leagueLogo ? `<img src="${esc(e.leagueLogo)}" loading="lazy" alt="" onerror="this.remove()">` : ''}<span>${esc(sname[sp] || sp)} | ${esc(e.league || '')}</span><b>${esc(when)}</b></div>
+            <div class="pk-mid"><div class="pk-team">${pkLogo(e.t1)}<span>${esc(e.t1.name)}</span></div>
+            <div class="pk-ck"><input type="checkbox" data-pk="${esc(e.id)}" ${PK.sel.has(e.id) ? 'checked' : ''} ${added ? 'disabled' : ''}><small class="${e.manual === 'live' ? 'live' : ''}">${added ? 'Added' : ({ live: 'LIVE', finished: 'Ended', upcoming: 'Upcoming' }[e.manual])}${score}</small></div>
+            <div class="pk-team">${pkLogo(e.t2)}<span>${esc(e.t2.name)}</span></div></div></label>`;
+    }).join('') : `<div class="hint" style="text-align:center;padding:30px 0;">${PK.busy ? 'Loading...' : (PK.items.length ? 'Is category / search mein koi match nahi.' : 'REFRESH dabayein.')}</div>`;
+    $('pkAdd').textContent = 'ADD' + (PK.sel.size ? ' (' + PK.sel.size + ')' : '');
+}
+function pkAdd() {
+    const picked = PK.items.filter(e => PK.sel.has(e.id));
+    if (!picked.length) { toast('Pehle koi match tick karein', true); return; }
+    let n = 0;
+    picked.forEach(e => {
+        if (pkAdded(e)) return;
+        state.events.data.push({
+            id: newId(), sport: pkSport(e.sport), league: e.league || '', leagueLogo: e.leagueLogo || '',
+            team1: e.t1.name, team1Logo: e.t1.logo || '', team2: e.t2.name, team2Logo: e.t2.logo || '',
+            start: isNaN(e.startMs) ? new Date().toISOString() : new Date(e.startMs).toISOString(), status: 'auto', hot: 'no'
+        });
+        n++;
+    });
+    PK.sel.clear();
+    if (n) { state.events.dirty = true; toast(n + ' match Live Events mein add ho gaye. Ab "Save to GitHub" dabayein'); }
+    renderPickerList(); updateSaveBar(); renderTabs();
+}
+function renderPicker() {
+    if (!PK.ready) {
+        PK.ready = true;
+        $('pkPreset').innerHTML = '<option value="">- Source chunein -</option>' + PK_PRESETS.map((p, i) => `<option value="${i}">${esc(p.t)}</option>`).join('');
+        $('pkSport').innerHTML = PK_SPORTS.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('');
+        $('pkDate').value = pkDateStr();
+        try { $('pkApi').value = localStorage.getItem(PK_KEY) || ''; } catch (e) { }
+        $('pkPreset').onchange = () => { const p = PK_PRESETS[+$('pkPreset').value]; if (p) { $('pkApi').value = p.url; $('pkStatus').textContent = /YOUR_KEY/.test(p.url) ? 'Link mein YOUR_KEY ki jagah apni API key likhein, phir REFRESH.' : ''; if (!/YOUR_KEY/.test(p.url)) pkRefresh(); } };
+        $('pkRefresh').onclick = pkRefresh;
+        $('pkSport').onchange = () => { if (pkNeedsFetch()) pkRefresh(); else renderPickerList(); };
+        $('pkDate').onchange = () => { if (pkNeedsFetch()) pkRefresh(); };
+        $('pkSearch').oninput = renderPickerList;
+        $('pkAdd').onclick = pkAdd;
+        $('pkList').addEventListener('change', ev => {
+            const id = ev.target && ev.target.dataset && ev.target.dataset.pk;
+            if (!id) return;
+            ev.target.checked ? PK.sel.add(id) : PK.sel.delete(id);
+            $('pkAdd').textContent = 'ADD' + (PK.sel.size ? ' (' + PK.sel.size + ')' : '');
+        });
+    }
+    renderPickerList();
+}
+
+(function init() {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('sprtix_admin_cfg') || '{}'); } catch (e) {}
+    let owner = saved.owner, repo = saved.repo;
+    if (!owner && location.hostname.endsWith('github.io')) {   // GitHub Pages par auto-detect
+        owner = location.hostname.split('.')[0];
+        repo = location.pathname.split('/')[1] || '';
+    }
+    $('cOwner').value = owner || 'qlsopamensuqzfbenwkaid';
+    $('cRepo').value = repo || 'Mwowjxjdlp';
+    $('cBranch').value = saved.branch || 'main';
+    $('cFolder').value = saved.folder || 'data';
+    $('cToken').value = saved.token || '';
+    if (saved.token) connect(true);
+})();
+</script>
+</body>
+</html>
