@@ -1449,11 +1449,14 @@ async function sendPush() {
 $('btnPush').onclick = sendPush;
 
 /* ---------- connect ---------- */
+// htmlpreview.github.io is one shared address for everybody's pages: never keep a token there, and its name is not a GitHub username
+function isSharedHost() { return /(^|\.)htmlpreview\.github\.io$/i.test(location.hostname); }
 function saveCfg() {
-    const toSave = { ...cfg }; if (!$('cRemember').checked) toSave.token = '';
+    const toSave = { ...cfg }; if (!$('cRemember').checked || isSharedHost()) toSave.token = '';
     localStorage.setItem('sprtix_admin_cfg', JSON.stringify(toSave));
 }
 function canRemember() {
+    if (isSharedHost()) return false;
     try { localStorage.setItem('sprtix_probe', '1'); const ok = localStorage.getItem('sprtix_probe') === '1'; localStorage.removeItem('sprtix_probe'); return ok; } catch (e) { return false; }
 }
 function openEditor() {
@@ -1973,7 +1976,8 @@ function renderPicker() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem('sprtix_admin_cfg') || '{}'); } catch (e) {}
     let owner = saved.owner, repo = saved.repo;
-    if (!owner && location.hostname.endsWith('github.io')) {   // GitHub Pages par auto-detect
+    if (/^htmlpreview$/i.test(owner || '')) { owner = ''; repo = ''; }   // purani galat value
+    if (!owner && location.hostname.endsWith('github.io') && !isSharedHost()) {   // GitHub Pages par auto-detect
         owner = location.hostname.split('.')[0];
         repo = location.pathname.split('/')[1] || '';
     }
