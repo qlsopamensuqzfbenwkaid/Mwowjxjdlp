@@ -11,5 +11,12 @@
     "start": "2026-12-03T11:00:00.000Z",
     "status": "auto",
     "label": "Punjab Titans vs Delhi Royals"
+  },
+  {
+    "id": "imx65ujv6lp8",
+    "matchId": "api_ac44efa3-e65e-4ee6-9e4b-1af7793eb4f0",
+    "hide": "no",
+    "status": "auto",
+    "label": "Namibia vs Uganda"
   }
 ]
