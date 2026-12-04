@@ -1,7 +1,6 @@
 {
   "shareMessage": "Download Now SPRtix App  https://github.com/qlsopamensuqzfbenwkaid/sprtix-releases/releases/download/v4.9.3-build19-1/SPRtix.apk",
   "updateMessage": "Hey 😊 Dear Sorry For Disturbing New Version Available Click For Download",
-  "whatsapp": "https://whatsapp.com/channel/0029VbClvasDZ4Lh2X3RTM2L",
   "matchApiEnabled": "yes",
   "matchApiRefresh": 20,
   "matchApiUrls": "https://api.cricapi.com/v1/matches?apikey={{KEY}}&offset=0",
