@@ -9,5 +9,6 @@
   "matchNotifyEnabled": "yes",
   "matchNotifyLeadMin": 20,
   "eventSort": "manual",
-  "apiKey": "www.sofascore.com"
+  "apiKey": "www.sofascore.com",
+  "proxyUrl": "www.sofascore.com"
 }
