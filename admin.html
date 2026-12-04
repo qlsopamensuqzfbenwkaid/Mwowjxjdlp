@@ -406,7 +406,7 @@ body:not(.in-tab) #linksCard { display: none !important; }
 
 <script>
 /* ---------- Collections (app ke database names ke mutabiq) ---------- */
-const SPORTS = ['cricket','football','boxing','wrestling','motorsport','tennis','basketball','hockey','baseball','rugby','volleyball','golf','other'];
+const SPORTS = ['cricket','football','boxing','wrestling','motorsport','tennis','basketball','hockey','baseball','rugby','volleyball','golf','table-tennis','esports','handball','american-football','futsal','darts','snooker','badminton','mma','water-polo','cycling','other'];
 const COLLECTIONS = {
     events: { label: 'Live Events', hint: 'Yahan se Live Event screen ke matches add hote hain. Start time ke hisaab se app khud Upcoming -> Live -> Finished karti hai. Channels: "+ Add channel" dabayein. Referer / User-Agent / Origin / ClearKey "optional" section mein bhar sakte hain.', fields: [
         { k: 'sport', l: 'Sport', type: 'select', opts: SPORTS, req: true },
@@ -1839,14 +1839,21 @@ const PK_PRESETS = [
     { t: 'Sofascore - scheduled events (403 aa sakta hai)', url: 'https://www.sofascore.com/api/v1/sport/{sport}/scheduled-events/{date}' }
 ];
 // [value, label, sofascore slug, TheSportsDB name]
-const PK_SPORTS = [['all', 'All sports', 'football', 'Soccer'], ['cricket', 'Cricket', 'cricket', 'Cricket'], ['football', 'Football', 'football', 'Soccer'], ['basketball', 'Basketball', 'basketball', 'Basketball'],
-    ['tennis', 'Tennis', 'tennis', 'Tennis'], ['hockey', 'Hockey', 'ice-hockey', 'Ice Hockey'], ['baseball', 'Baseball', 'baseball', 'Baseball'], ['rugby', 'Rugby', 'rugby', 'Rugby'],
-    ['volleyball', 'Volleyball', 'volleyball', 'Volleyball'], ['motorsport', 'Motorsport', 'motorsport', 'Motorsport'], ['boxing', 'Boxing', 'boxing', 'Boxing'], ['golf', 'Golf', 'golf', 'Golf']];
+const PK_SPORTS = [['cricket', 'Cricket', 'cricket', 'Cricket'], ['football', 'Football', 'football', 'Soccer'], ['baseball', 'Baseball', 'baseball', 'Baseball'], ['basketball', 'Basketball', 'basketball', 'Basketball'],
+    ['tennis', 'Tennis', 'tennis', 'Tennis'], ['table-tennis', 'Table-Tennis', 'table-tennis', 'Table Tennis'], ['hockey', 'Ice-Hockey', 'ice-hockey', 'Ice Hockey'], ['esports', 'Esports', 'esports', 'ESports'],
+    ['handball', 'Handball', 'handball', 'Handball'], ['volleyball', 'Volleyball', 'volleyball', 'Volleyball'], ['american-football', 'American-Football', 'american-football', 'American Football'],
+    ['rugby', 'Rugby', 'rugby', 'Rugby'], ['motorsport', 'Motorsport', 'motorsport', 'Motorsport'], ['mma', 'MMA', 'mma', 'Fighting'], ['boxing', 'Boxing', 'boxing', 'Boxing'],
+    ['darts', 'Darts', 'darts', 'Darts'], ['snooker', 'Snooker', 'snooker', 'Snooker'], ['badminton', 'Badminton', 'badminton', 'Badminton'], ['futsal', 'Futsal', 'futsal', 'Futsal'],
+    ['golf', 'Golf', 'golf', 'Golf'], ['water-polo', 'Water-Polo', 'water-polo', 'Water Polo'], ['cycling', 'Cycling', 'cycling', 'Cycling']];
 const PK = { items: [], sel: new Set(), ready: false, busy: false };
 function pkSport(x) {
-    x = String(x || '').toLowerCase().replace(/[^a-z]/g, '');
-    if (x === 'soccer' || x === 'football') return 'football';
-    if (x === 'icehockey' || x === 'hockey') return 'hockey';
+    x = String(x || '').toLowerCase().trim().replace(/[\s_]+/g, '-');
+    if (x === 'soccer') return 'football';
+    if (x === 'ice-hockey' || x === 'icehockey') return 'hockey';
+    if (x === 'tabletennis') return 'table-tennis';
+    if (x === 'e-sports' || x === 'e-sport') return 'esports';
+    if (x === 'americanfootball') return 'american-football';
+    if (x === 'waterpolo') return 'water-polo';
     return SPORTS.indexOf(x) > -1 ? x : 'other';
 }
 function pkDateStr(d) { const p = n => String(n).padStart(2, '0'); d = d || new Date(); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
@@ -1855,14 +1862,22 @@ async function pkFetch(spec) {
     parts.slice(1).forEach(p => { const i = p.indexOf('='); if (i > 0) headers[p.slice(0, i).trim()] = p.slice(i + 1).trim(); });
     const hasH = Object.keys(headers).length > 0;
     const asJson = r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
-    try {
-        return await fetch(url, hasH ? { headers } : {}).then(asJson);
-    } catch (err) {
-        if (/^HTTP \d+/.test(err && err.message)) throw new Error(err.message + ' - website ne khud request rok di (Sofascore jaisi sites automatic requests block karti hain). Doosra source chunein, jaise TheSportsDB.');
-        const proxy = String((state.settings && state.settings.data && state.settings.data.proxyUrl) || '').trim();
-        if (!proxy) throw new Error((err && err.message) + ' (browser ne rok diya - Settings mein Stream proxy URL daalein ya RapidAPI jaisa CORS wala link use karein)');
-        return await fetch(proxy + (proxy.indexOf('?') > -1 ? '&' : '?') + 'url=' + encodeURIComponent(url) + (hasH ? '&h=' + encodeURIComponent(JSON.stringify(headers)) : '')).then(asJson);
+    const cands = [url];                                                   // Sofascore: dono hosts try karte hain
+    if (/\/\/www\.sofascore\.com\/api\//.test(url)) cands.push(url.replace('//www.sofascore.com/', '//api.sofascore.app/'));
+    else if (/\/\/api\.sofascore\.app\/api\//.test(url)) cands.push(url.replace('//api.sofascore.app/', '//www.sofascore.com/'));
+    let lastErr = null;
+    for (const u of cands) {
+        try { return await fetch(u, hasH ? { headers } : {}).then(asJson); } catch (err) { lastErr = err; }
     }
+    const proxy = String((state.settings && state.settings.data && state.settings.data.proxyUrl) || '').trim();
+    if (proxy) {                                                           // proxy ab HTTP 403 par bhi try hota hai
+        try {
+            return await fetch(proxy + (proxy.indexOf('?') > -1 ? '&' : '?') + 'url=' + encodeURIComponent(url) + (hasH ? '&h=' + encodeURIComponent(JSON.stringify(headers)) : '')).then(asJson);
+        } catch (err2) { lastErr = err2; }
+    }
+    const m = (lastErr && lastErr.message) || String(lastErr);
+    if (/^HTTP \d+/.test(m)) throw new Error(m + ' - website ne browser ki request rok di (Sofascore automatic requests block karti hai).' + (proxy ? '' : ' Settings mein Stream proxy URL daalein, ya doosra source (TheSportsDB) chunein.'));
+    throw new Error(m + (proxy ? '' : ' (browser ne rok diya - Settings mein Stream proxy URL daalein ya CORS wala link use karein)'));
 }
 function pkBuildUrl(spec, page) {
     const sp = PK_SPORTS.find(x => x[0] === $('pkSport').value) || PK_SPORTS[0];
@@ -1873,6 +1888,20 @@ function pkBuildUrl(spec, page) {
         u = u.replace(/\/\d{4}-\d{2}-\d{2}(?=\/|\?|$)/, '/' + date).replace(/\/page\/\d+/, '/page/' + page);
     }
     return u;
+}
+const PK_SOFA = /sofascore\.(com|app)\/api\//;
+function pkLinkToScreen() {            // pasted link -> category + date dropdowns follow the link
+    const v = $('pkApi').value.trim();
+    if (!PK_SOFA.test(v)) return;
+    const m = v.match(/\/sport\/([a-z-]+)\//), d = v.match(/\/(\d{4}-\d{2}-\d{2})(?=\/|\?|$)/);
+    const sp = m && PK_SPORTS.find(x => x[2] === m[1]);
+    if (sp) $('pkSport').value = sp[0];
+    if (d) $('pkDate').value = d[1];
+}
+function pkScreenToLink() {            // category / date changed -> link box shows the new link
+    const v = $('pkApi').value.trim();
+    if (!PK_SOFA.test(v)) return;
+    $('pkApi').value = pkBuildUrl(v, 1);
 }
 function pkNeedsFetch() { const v = $('pkApi').value; return /\{(date|sport|sportdb|page)\}/.test(v) || /sofascore\.(com|app)\/api\//.test(v); }
 async function pkRefresh() {
@@ -1932,6 +1961,11 @@ function renderPickerList() {
     }).join('') : `<div class="hint" style="text-align:center;padding:30px 0;">${PK.busy ? 'Loading...' : (PK.items.length ? 'Is category / search mein koi match nahi.' : 'REFRESH dabayein.')}</div>`;
     $('pkAdd').textContent = 'ADD' + (PK.sel.size ? ' (' + PK.sel.size + ')' : '');
 }
+function pkDuration(e) {               // minutes the match stays "live" in the app (cricket lamba chalta hai; live match ko beech mein "finished" na dikhe)
+    let d = pkSport(e.sport) === 'cricket' ? 480 : 180;
+    if (e.manual === 'live' && !isNaN(e.startMs)) d = Math.max(d, Math.ceil((Date.now() - e.startMs) / 60000) + 120);
+    return d;
+}
 function pkAdd() {
     const picked = PK.items.filter(e => PK.sel.has(e.id));
     if (!picked.length) { toast('Pehle koi match tick karein', true); return; }
@@ -1941,7 +1975,8 @@ function pkAdd() {
         state.events.data.push({
             id: newId(), sport: pkSport(e.sport), league: e.league || '', leagueLogo: e.leagueLogo || '',
             team1: e.t1.name, team1Logo: e.t1.logo || '', team2: e.t2.name, team2Logo: e.t2.logo || '',
-            start: isNaN(e.startMs) ? new Date().toISOString() : new Date(e.startMs).toISOString(), status: 'auto', hot: 'no'
+            start: isNaN(e.startMs) ? new Date().toISOString() : new Date(e.startMs).toISOString(), status: 'auto', hot: 'no',
+            duration: String(pkDuration(e))
         });
         n++;
     });
@@ -1954,12 +1989,13 @@ function renderPicker() {
         PK.ready = true;
         $('pkPreset').innerHTML = '<option value="">- Source chunein -</option>' + PK_PRESETS.map((p, i) => `<option value="${i}">${esc(p.t)}</option>`).join('');
         $('pkSport').innerHTML = PK_SPORTS.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join('');
+        $('pkSport').value = 'football';
         $('pkDate').value = pkDateStr();
         try { $('pkApi').value = localStorage.getItem(PK_KEY) || ''; } catch (e) { }
-        $('pkPreset').onchange = () => { const p = PK_PRESETS[+$('pkPreset').value]; if (p) { $('pkApi').value = p.url; $('pkStatus').textContent = /YOUR_KEY/.test(p.url) ? 'Link mein YOUR_KEY ki jagah apni API key likhein, phir REFRESH.' : ''; if (!/YOUR_KEY/.test(p.url)) pkRefresh(); } };
-        $('pkRefresh').onclick = pkRefresh;
-        $('pkSport').onchange = () => { if (pkNeedsFetch()) pkRefresh(); else renderPickerList(); };
-        $('pkDate').onchange = () => { if (pkNeedsFetch()) pkRefresh(); };
+        $('pkPreset').onchange = () => { const p = PK_PRESETS[+$('pkPreset').value]; if (p) { $('pkApi').value = p.url; pkLinkToScreen(); $('pkStatus').textContent = /YOUR_KEY/.test(p.url) ? 'Link mein YOUR_KEY ki jagah apni API key likhein, phir REFRESH.' : ''; if (!/YOUR_KEY/.test(p.url)) pkRefresh(); } };
+        $('pkRefresh').onclick = () => { pkLinkToScreen(); pkRefresh(); };
+        $('pkSport').onchange = () => { pkScreenToLink(); if (pkNeedsFetch()) pkRefresh(); else renderPickerList(); };
+        $('pkDate').onchange = () => { pkScreenToLink(); if (pkNeedsFetch()) pkRefresh(); };
         $('pkSearch').oninput = renderPickerList;
         $('pkAdd').onclick = pkAdd;
         $('pkList').addEventListener('change', ev => {
