@@ -55,5 +55,19 @@
     "start": "2026-11-29T18:56:23.506Z",
     "status": "auto",
     "hot": "no"
+  },
+  {
+    "id": "imx93wpiaipk",
+    "sport": "cricket",
+    "league": "10th Match, ICC Cricket World Cup Qualifier Play-off 2026",
+    "leagueLogo": "",
+    "team1": "Jersey",
+    "team1Logo": "https://g.cricapi.com/iapi/619-637877088641021958.webp?w=48",
+    "team2": "Uganda",
+    "team2Logo": "https://g.cricapi.com/iapi/664-637877086718333803.webp?w=48",
+    "start": "2026-12-09T03:15:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "480"
   }
 ]
