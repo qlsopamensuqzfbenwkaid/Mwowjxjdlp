@@ -1684,8 +1684,9 @@ function parseApiFootball(j) {
 }
 function parseSportsDb(j) {
     return (j.events || j.event || []).filter(function (m) { return m && m.idEvent; }).map(function (m) {
-        var stx = String(m.strStatus || ''), has = m.intHomeScore != null && m.intHomeScore !== '';
-        var st = /finish|^ft$|final|aet|pen/i.test(stx) ? 'finished' : (/not started|^ns$|postponed|cancel|^$/i.test(stx) && !has ? 'upcoming' : (has ? 'live' : 'upcoming'));
+        var stx = String(m.strStatus || m.strProgress || '').trim(), has = m.intHomeScore != null && m.intHomeScore !== '';
+        var t0 = apiTime(m.strTimestamp || (m.dateEvent ? m.dateEvent + 'T' + (m.strTime || '00:00:00') : ''));
+        var st = /finish|^ft$|final|aet|pen|after/i.test(stx) ? 'finished' : (/^(1h|2h|ht|et|bt|p|live|q[1-4]|ot|in\d+)$|in progress|in play|live|half|quarter|period|overtime/i.test(stx) ? 'live' : (/not started|^ns$|postponed|cancel|^$/i.test(stx) && !has ? 'upcoming' : (has ? (!isNaN(t0) && Date.now() - t0 > 5 * 3600000 ? 'finished' : 'live') : 'upcoming')));
         return mkApiEvent({
             id: m.idEvent, sport: m.strSport || 'other', n1: m.strHomeTeam, n2: m.strAwayTeam, l1: m.strHomeTeamBadge, l2: m.strAwayTeamBadge, leagueLogo: m.strLeagueBadge,
             league: m.strLeague, startMs: apiTime(m.strTimestamp || (m.dateEvent ? m.dateEvent + 'T' + (m.strTime || '00:00:00') : '')),
@@ -1822,7 +1823,76 @@ function pkGeneric(j) {
     walk(j, 0, null);
     return out;
 }
+function pkSportsApi(j) {   // API-SPORTS (basketball / hockey / baseball / MMA / F1) + BALLDONTLIE; kuch aur ho to null (purani logic pehle jaisi chalti hai)
+    if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
+    const link = String(($('pkApi') && $('pkApi').value) || '').toLowerCase();
+    const errTxt = x => { try { return typeof x === 'string' ? x : Object.keys(x).map(k => k + ': ' + (typeof x[k] === 'string' ? x[k] : JSON.stringify(x[k]))).join(' | '); } catch (e) { return 'unknown error'; } };
+    if (j.errors && (Array.isArray(j.errors) ? j.errors.length : Object.keys(j.errors).length) && !Array.isArray(j.data))
+        throw new Error('API said: ' + errTxt(j.errors) + ' (API key / plan / daily limit check karein)');
+    if (typeof j.error === 'string' && j.error && !Array.isArray(j.data) && !Array.isArray(j.response))
+        throw new Error('API said: ' + j.error);
+    const num = v => v == null ? '' : (typeof v === 'object' ? (v.total != null ? String(v.total) : '') : String(v));
+    const mapState = (short, long) => {
+        const sh = String(short || '').toUpperCase().trim(), lg = String(long || '').toLowerCase();
+        if (/^(1H|2H|HT|ET|BT|P|LIVE|INT|OT|PT|Q[1-4]|P[1-3]|IN\d+)$/.test(sh) || /live|in progress|in play|quarter|period|inning|half/.test(lg) && !/finish|final|ended|not started/.test(lg)) return 'live';
+        if (/^(FT|AOT|AET|PEN|AP|AWD|WO|FINAL|ENDED)$/.test(sh) || /finish|final|ended|complete/.test(lg)) return 'finished';
+        return 'upcoming';
+    };
+    // ---- BALLDONTLIE: { data: [ { home_team, visitor_team, ... } ], meta } ----
+    if (Array.isArray(j.data) && j.data.some(m => m && m.home_team && m.visitor_team)) {
+        return j.data.filter(m => m && m.home_team && m.visitor_team).map(m => {
+            const stx = String(m.status || ''), iso = /^\d{4}-\d\d-\d\d/.test(stx);
+            const st = /final/i.test(stx) ? 'finished' : (!stx || iso || /^\d{1,2}:\d\d\s*(am|pm)/i.test(stx) ? 'upcoming' : 'live');
+            const t1 = m.home_team, t2 = m.visitor_team;
+            return mkApiEvent({
+                id: m.id, sport: 'basketball', n1: t1.full_name || t1.name, n2: t2.full_name || t2.name, sh1: t1.abbreviation, sh2: t2.abbreviation, league: 'NBA',
+                startMs: apiTime(m.datetime || (iso ? stx : m.date)), state: st, durMs: 3 * 3600000,
+                s1: st !== 'upcoming' && m.home_team_score != null ? String(m.home_team_score) : '', s2: st !== 'upcoming' && m.visitor_team_score != null ? String(m.visitor_team_score) : ''
+            });
+        });
+    }
+    // ---- API-SPORTS (football wali fixture list pehle jaisi purani logic se chalti hai) ----
+    if (Array.isArray(j.response) && !j.response.some(m => m && m.fixture)) {
+        const hm = link.match(/\/\/v\d\.([a-z0-9-]+)\.api-sports\.io/);
+        let sp = hm ? hm[1] : '';
+        if (sp === 'formula-1') sp = 'motorsport';
+        if (!j.response.length) {
+            if (hm) throw new Error('API ne is date / season ke liye koi match nahi diya (response khali). Doosri date try karein.');
+            return null;
+        }
+        return j.response.filter(m => m && m.id != null).map(m => {
+            const when = apiTime(m.timestamp != null ? m.timestamp : (m.date && typeof m.date === 'object' ? NaN : m.date));
+            const stObj = m.status && typeof m.status === 'object' ? m.status : { long: m.status, short: '' };
+            if (m.teams && m.teams.home && m.teams.away) {                         // basketball / hockey / baseball / handball / volleyball / rugby ...
+                const lg = m.league || {}, sc = m.scores || {}, st = mapState(stObj.short, stObj.long);
+                return mkApiEvent({
+                    id: m.id, sport: sp || 'other', n1: m.teams.home.name, n2: m.teams.away.name, l1: m.teams.home.logo, l2: m.teams.away.logo,
+                    league: lg.name, leagueLogo: lg.logo, startMs: when, state: st, durMs: 3 * 3600000,
+                    s1: st !== 'upcoming' ? num(sc.home) : '', s2: st !== 'upcoming' ? num(sc.away) : ''
+                });
+            }
+            if (m.fighters && m.fighters.first && m.fighters.second) {              // MMA
+                const st = mapState(stObj.short, stObj.long), f1 = m.fighters.first, f2 = m.fighters.second;
+                return mkApiEvent({
+                    id: m.id, sport: 'mma', n1: f1.name, n2: f2.name, l1: f1.logo, l2: f2.logo,
+                    league: cleanText(m.category) || 'MMA', startMs: when, state: st, durMs: 3 * 3600000, note: m.slug
+                });
+            }
+            if (m.competition || m.circuit) {                                         // Formula 1 race (do team nahi: race vs circuit)
+                const c = m.competition || {}, ci = m.circuit || {}, stx = String(typeof m.status === 'string' ? m.status : (stObj.long || '')).toLowerCase();
+                const st = /live|progress|race/.test(stx) ? 'live' : (/complet|finish|ended/.test(stx) ? 'finished' : 'upcoming');
+                return mkApiEvent({
+                    id: m.id, sport: 'motorsport', n1: c.name || 'Grand Prix', n2: ci.name || m.type || 'Race', l2: ci.image,
+                    league: 'Formula 1 ' + (m.season || '') + (m.type ? ' | ' + m.type : ''), startMs: apiTime(m.date), state: st, durMs: 3 * 3600000
+                });
+            }
+            return null;
+        }).filter(Boolean);
+    }
+    return null;
+}
 function pkParse(j) {
+    const ps = pkSportsApi(j); if (ps) return ps;     // API-SPORTS / BALLDONTLIE; baqi sab neeche pehle jaisa
     const probe = []; pkDeepEvents(j, null, probe, 0);
     if (probe.length) return parseSofascore(j);   // Sofascore-style (homeTeam / awayTeam)
     let known = [];
@@ -1836,7 +1906,17 @@ const PK_PRESETS = [
     { t: 'API-Football (RapidAPI) - football', url: 'https://api-football-v1.p.rapidapi.com/v3/fixtures?date={date} | x-rapidapi-key=YOUR_KEY | x-rapidapi-host=api-football-v1.p.rapidapi.com' },
     { t: 'CricketData (cricapi) - cricket', url: 'https://api.cricapi.com/v1/matches?apikey=YOUR_KEY&offset=0' },
     { t: 'Sofascore - scheduled tournaments (403 aa sakta hai)', url: 'https://www.sofascore.com/api/v1/sport/{sport}/scheduled-tournaments/{date}/page/{page}' },
-    { t: 'Sofascore - scheduled events (403 aa sakta hai)', url: 'https://www.sofascore.com/api/v1/sport/{sport}/scheduled-events/{date}' }
+    { t: 'Sofascore - scheduled events (403 aa sakta hai)', url: 'https://www.sofascore.com/api/v1/sport/{sport}/scheduled-events/{date}' },
+    { t: 'TheSportsDB - free key 123 (upar wala na chale to ye)', url: 'https://www.thesportsdb.com/api/v1/json/123/eventsday.php?d={date}&s={sportdb}' },
+    { t: 'API-SPORTS Football (key chahiye)', url: 'https://v3.football.api-sports.io/fixtures?date={date} | x-apisports-key=YOUR_KEY' },
+    { t: 'API-SPORTS Basketball (key chahiye)', url: 'https://v1.basketball.api-sports.io/games?date={date} | x-apisports-key=YOUR_KEY' },
+    { t: 'API-SPORTS Hockey (key chahiye)', url: 'https://v1.hockey.api-sports.io/games?date={date} | x-apisports-key=YOUR_KEY' },
+    { t: 'API-SPORTS Baseball (key chahiye)', url: 'https://v1.baseball.api-sports.io/games?date={date} | x-apisports-key=YOUR_KEY' },
+    { t: 'API-SPORTS MMA (key chahiye)', url: 'https://v1.mma.api-sports.io/fights?date={date} | x-apisports-key=YOUR_KEY' },
+    { t: 'API-SPORTS Formula 1 (key chahiye)', url: 'https://v1.formula-1.api-sports.io/races?season=2026 | x-apisports-key=YOUR_KEY' },
+    { t: 'BALLDONTLIE - NBA (key chahiye)', url: 'https://api.balldontlie.io/v1/games?dates[]={date} | Authorization=YOUR_KEY' },
+    { t: 'API Ninjas - sports (key chahiye)', url: 'https://api.api-ninjas.com/v1/sports | X-Api-Key=YOUR_KEY' },
+    { t: 'API Ninjas - NBA games (key chahiye; league=nfl / nhl bhi chalta hai)', url: 'https://api.api-ninjas.com/v1/sportsgames?league=nba&date={date} | X-Api-Key=YOUR_KEY' }
 ];
 // [value, label, sofascore slug, TheSportsDB name]
 const PK_SPORTS = [['cricket', 'Cricket', 'cricket', 'Cricket'], ['football', 'Football', 'football', 'Soccer'], ['baseball', 'Baseball', 'baseball', 'Baseball'], ['basketball', 'Basketball', 'basketball', 'Basketball'],
@@ -1876,8 +1956,13 @@ async function pkFetch(spec) {
         } catch (err2) { lastErr = err2; }
     }
     const m = (lastErr && lastErr.message) || String(lastErr);
-    if (/^HTTP \d+/.test(m)) throw new Error(m + ' - website ne browser ki request rok di (Sofascore automatic requests block karti hai).' + (proxy ? '' : ' Settings mein Stream proxy URL daalein, ya doosra source (TheSportsDB) chunein.'));
-    throw new Error(m + (proxy ? '' : ' (browser ne rok diya - Settings mein Stream proxy URL daalein ya CORS wala link use karein)'));
+    const code = (m.match(/^HTTP (\d+)/) || [])[1], via = proxy ? ' (proxy se bhi try kiya)' : ' (Settings mein Stream proxy URL daal kar bhi try karein)';
+    if (code === '401') throw new Error('HTTP 401 - API key galat / missing hai, ya is plan mein ye endpoint allowed nahi. Link mein YOUR_KEY ki jagah asli key check karein.');
+    if (code === '403') throw new Error('HTTP 403 - key ko access nahi mila, ya website ne browser ki request rok di' + via + '. Worker use kar rahe hain to uski ALLOWED_HOSTS mein is API ka domain hona chahiye.');
+    if (code === '404') throw new Error('HTTP 404 - endpoint / link galat hai (ya is key wale plan mein ye data nahi). Link dobara check karein.');
+    if (code === '429') throw new Error('HTTP 429 - is API ki free limit (daily / per-minute) khatam ho gayi. Thodi der baad ya kal try karein.');
+    if (code) throw new Error(m + ' - API ne error diya' + via + '.');
+    throw new Error('Network / CORS error: ye API browser se seedha allow nahi' + via + '. Stream proxy URL (Cloudflare Worker) Settings mein daalein, phir REFRESH.');
 }
 function pkBuildUrl(spec, page) {
     const sp = PK_SPORTS.find(x => x[0] === $('pkSport').value) || PK_SPORTS[0];
