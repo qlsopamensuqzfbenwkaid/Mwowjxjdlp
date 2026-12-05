@@ -40,5 +40,33 @@
     "status": "auto",
     "hot": "no",
     "duration": "480"
+  },
+  {
+    "id": "imxarukhnmvj",
+    "sport": "cricket",
+    "league": "Trans-Tasman Trophy",
+    "leagueLogo": "https://api.sofascore.app/api/v1/unique-tournament/33676/image",
+    "team1": "Australia",
+    "team1Logo": "https://api.sofascore.app/api/v1/team/187746/image",
+    "team2": "New Zealand",
+    "team2Logo": "https://api.sofascore.app/api/v1/team/187755/image",
+    "start": "2026-12-09T02:20:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "480"
+  },
+  {
+    "id": "imxarvjf3iia",
+    "sport": "cricket",
+    "league": "One Day International U19",
+    "leagueLogo": "https://api.sofascore.app/api/v1/unique-tournament/11325/image",
+    "team1": "Pakistan Under-19",
+    "team1Logo": "https://api.sofascore.app/api/v1/team/213104/image",
+    "team2": "England Under-19",
+    "team2Logo": "https://api.sofascore.app/api/v1/team/213107/image",
+    "start": "2026-12-07T04:30:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "480"
   }
 ]
