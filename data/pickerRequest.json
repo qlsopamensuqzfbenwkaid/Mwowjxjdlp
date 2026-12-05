@@ -1,7 +1,5 @@
 {
- "id": "rmxa3eprn",
- "url": "https://api.api-ninjas.com/v1/soccermatches?league=epl&date=2026-12-05",
- "headers": {
-  "X-Api-Key": "YOUR_KEY"
- }
+ "id": "rmxa44swe",
+ "url": "https://api.cricapi.com/v1/matches?apikey=YOUR_KEY&offset=0",
+ "headers": {}
 }
