@@ -82,5 +82,19 @@
     "status": "auto",
     "hot": "no",
     "duration": "480"
+  },
+  {
+    "id": "imxaryjxa9gx",
+    "sport": "cricket",
+    "league": "Big Bash League",
+    "leagueLogo": "https://api.sofascore.app/api/v1/unique-tournament/11162/image",
+    "team1": "Brisbane Heat",
+    "team1Logo": "https://api.sofascore.app/api/v1/team/187736/image",
+    "team2": "Sydney Sixers",
+    "team2Logo": "https://api.sofascore.app/api/v1/team/187764/image",
+    "start": "2026-12-15T08:15:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "480"
   }
 ]
