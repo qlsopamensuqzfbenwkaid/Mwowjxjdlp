@@ -1747,6 +1747,7 @@ function parseMatchApi(j) {
     return [];
 }
 function apiUrls() {
+    return []; // API se direct data load band: index.html sirf wahi matches dikhata hai jo Admin panel se add (GitHub par save) kiye gaye hain
     var st = globalSettings || {};
     if (String(st.matchApiEnabled == null ? '' : st.matchApiEnabled).toLowerCase() === 'no' || st.matchApiEnabled === false)
         return [];
