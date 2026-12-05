@@ -1,0 +1,39 @@
+# Admin panel ka Match Picker: key wali API ko GitHub Secrets ki key se call karta hai.
+# Admin data/pickerRequest.json likhta hai -> ye workflow chalta hai -> data/pickerResult.json banata hai.
+name: picker-fetch
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/pickerRequest.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: picker-fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Call API (keys from Secrets)
+        env:
+          APISPORTS_KEY: ${{ secrets.APISPORTS_KEY }}
+          BALLDONTLIE_KEY: ${{ secrets.BALLDONTLIE_KEY }}
+          APININJAS_KEY: ${{ secrets.APININJAS_KEY }}
+          CRICAPI_KEY: ${{ secrets.CRICAPI_KEY }}
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: node scripts/picker_fetch.js
+      - name: Save result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pickerResult.json
+          git commit -m "Picker result [skip ci]" || exit 0
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push
