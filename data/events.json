@@ -26,5 +26,19 @@
     "status": "auto",
     "hot": "no",
     "duration": "480"
+  },
+  {
+    "id": "imxarpxle1zn",
+    "sport": "cricket",
+    "league": "One Day International",
+    "leagueLogo": "https://api.sofascore.app/api/v1/unique-tournament/11190/image",
+    "team1": "South Africa",
+    "team1Logo": "https://api.sofascore.app/api/v1/team/187747/image",
+    "team2": "Bangladesh",
+    "team2Logo": "https://api.sofascore.app/api/v1/team/187744/image",
+    "start": "2026-12-07T11:30:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "480"
   }
 ]
