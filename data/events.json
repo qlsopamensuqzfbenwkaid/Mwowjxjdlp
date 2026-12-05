@@ -12,5 +12,19 @@
     "status": "auto",
     "hot": "no",
     "duration": "480"
+  },
+  {
+    "id": "imxaro8e4zsi",
+    "sport": "cricket",
+    "league": "One Day International",
+    "leagueLogo": "https://api.sofascore.app/api/v1/unique-tournament/11190/image",
+    "team1": "India",
+    "team1Logo": "https://api.sofascore.app/api/v1/team/187765/image",
+    "team2": "Sri Lanka",
+    "team2Logo": "https://api.sofascore.app/api/v1/team/187756/image",
+    "start": "2026-12-13T08:30:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "480"
   }
 ]
