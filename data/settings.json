@@ -10,5 +10,5 @@
   "matchNotifyLeadMin": 20,
   "eventSort": "manual",
   "apiKey": "www.sofascore.com",
-  "proxyUrl": "api.sofascore.app"
+  "proxyUrl": "https://sprtix.i67785970.workers.dev"
 }
