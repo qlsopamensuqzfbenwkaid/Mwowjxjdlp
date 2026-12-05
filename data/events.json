@@ -96,5 +96,19 @@
     "status": "auto",
     "hot": "no",
     "duration": "480"
+  },
+  {
+    "id": "imxarzex3fj4",
+    "sport": "cricket",
+    "league": "Big Bash League",
+    "leagueLogo": "https://api.sofascore.app/api/v1/unique-tournament/11162/image",
+    "team1": "Sydney Thunder",
+    "team1Logo": "https://api.sofascore.app/api/v1/team/187758/image",
+    "team2": "Adelaide Strikers",
+    "team2Logo": "https://api.sofascore.app/api/v1/team/187763/image",
+    "start": "2026-12-16T08:15:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "480"
   }
 ]
