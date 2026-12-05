@@ -1,0 +1,7 @@
+{
+ "id": "rmxa3agj3",
+ "url": "https://api.api-ninjas.com/v1/basketballgames?league=nba&date=2026-12-05",
+ "headers": {
+  "X-Api-Key": "YOUR_KEY"
+ }
+}
