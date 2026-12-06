@@ -1,6 +1,6 @@
 {
- "id": "rmxbc022r",
- "url": "https:\/\/api.api-ninjas.com\/v1\/basketballgames?league=nba&date=2026-12-06",
+ "id": "rmxbc0zai",
+ "url": "https:\/\/api.api-ninjas.com\/v1\/soccermatches?league=epl&date=2026-12-06",
  "headers": {
   "X-Api-Key": "YOUR_KEY"
  }
