@@ -3,14 +3,14 @@
   "imageOnly": "no",
   "backgroundFit": "cover",
   "backgroundColor": "#000000",
-  "titleColor": "#a8a8a8",
+  "titleColor": "#ffffff",
   "subtitleColor": "#ffffff",
-  "accentColor": "#ffffff",
+  "accentColor": "#0000ff",
   "animation": "fade",
   "showProgress": "yes",
   "minDurationMs": 1200,
   "maxDurationMs": 9000,
   "title": "SPRtix",
-  "logoUrl": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/257149141-1791482725315643-rem-mx4bg2tr.png",
-  "subtitle": "Thank you very much for choose"
+  "logoUrl": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/257149141-1791482725315643-rem-mx4bg2tr.png",
+  "subtitle": "Instant Live Channels & Scores"
 }
