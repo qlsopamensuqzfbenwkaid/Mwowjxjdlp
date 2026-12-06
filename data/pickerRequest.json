@@ -1,5 +1,7 @@
 {
- "id": "rmxbbz50h",
- "url": "https:\/\/api.cricapi.com\/v1\/matches?apikey=YOUR_KEY&offset=0",
- "headers": {}
+ "id": "rmxbc022r",
+ "url": "https:\/\/api.api-ninjas.com\/v1\/basketballgames?league=nba&date=2026-12-06",
+ "headers": {
+  "X-Api-Key": "YOUR_KEY"
+ }
 }
