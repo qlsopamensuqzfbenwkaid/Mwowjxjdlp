@@ -96,5 +96,19 @@
     "status": "auto",
     "hot": "no",
     "duration": "480"
+  },
+  {
+    "id": "imxbgtv7if7k",
+    "sport": "football",
+    "league": "A-League Men",
+    "leagueLogo": "https:\/\/api.sofascore.app\/api\/v1\/unique-tournament\/136\/image",
+    "team1": "Sydney FC",
+    "team1Logo": "https:\/\/api.sofascore.app\/api\/v1\/team\/5971\/image",
+    "team2": "Melbourne Victory",
+    "team2Logo": "https:\/\/api.sofascore.app\/api\/v1\/team\/5970\/image",
+    "start": "2026-12-06T06:00:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "duration": "180"
   }
 ]
