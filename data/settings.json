@@ -10,5 +10,6 @@
   "matchNotifyLeadMin": 20,
   "eventSort": "manual",
   "apiKey": "www.sofascore.com",
-  "proxyUrl": "https:\/\/sprtix.i67785970.workers.dev"
+  "proxyUrl": "https:\/\/sprtix.i67785970.workers.dev",
+  "ticker": "Match not updating? Tap \"Clear Cache & Refresh\" below the Exit button when closing the app."
 }
