@@ -127,5 +127,19 @@
     "status": "auto",
     "hot": "no",
     "channels": "TNT SPORTS 1 | https:\/\/otte.cache.aiv-cdn.net\/iad-nitro\/live\/clients\/dash\/enc\/rhf2dwosdt\/out\/v1\/ee550d2a68d846c797e6ce4de2e8b76d\/cenc.mpd|User-Agent=Mozilla\/5.0|69a5aa835a061ce64a630d1046727e40:d02feac8a999bd06bf4059bf33411749\nSportDigital Fussball | https:\/\/abfjk4haaaaaaaamkitc5445rybm6.bia-cf.live.pv-cdn.net\/iad-nitro\/live\/clients\/dash\/enc\/ssdefyhkkr\/out\/v1\/cf01290cb7f64525bdf861580a016ca8\/cenc.mpd|0ad4080cdff8c60b1233b22087f0b340:285f129c5eca01dd08a5d5a14ad801c8"
+  },
+  {
+    "id": "imxcw7tnjr78",
+    "sport": "motorsport",
+    "league": "Formula 1",
+    "leagueLogo": "https:\/\/cdn-icons-png.flaticon.com\/512\/2418\/2418779.png",
+    "team1": "Formula 1",
+    "team1Logo": "https:\/\/cdn-icons-png.flaticon.com\/512\/2418\/2418779.png",
+    "team2": "Formula 1",
+    "team2Logo": "https:\/\/cdn-icons-png.flaticon.com\/512\/2418\/2418779.png",
+    "start": "2027-03-12T11:00:00.000Z",
+    "status": "auto",
+    "hot": "no",
+    "channels": "TSN SPORTS FHD | https:\/\/otte.cache.aiv-cdn.net\/bom-nitro\/live\/clients\/dash\/enc\/w0rehjjrwe\/out\/v1\/69a2a7041395406b970598f61680e7cf\/cenc.mpd|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|14eeabf30c14b7fbf3008c03099ce011:17d2ac8dbc5429bd70af3433aa12158d\nSKY SPORTS F1 DE | https:\/\/otte.live.fly.ww.aiv-cdn.net\/iad-nitro\/live\/clients\/dash\/enc\/l1pw9fzori\/out\/v1\/68469cf8a4ba49608a0e0fab18d45aee\/cenc.mpd?|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|0d7d09d646a2a4edd51b87563abe77a3:a1e63461298a129daa947f42cbad4aa2\nFANCODE FHD | https:\/\/otte.cache.aiv-cdn.net\/bom-nitro\/live\/clients\/dash\/enc\/mkhyo2kxny\/out\/v1\/aefca6420f944a9482e117f315de535f\/cenc.mpd|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|59410808ba6e9198106152d447b84b3b:06cdafdbc983147a5e19f6f3fac21e47\nSporTV BR FHD | https:\/\/otte.live.fly.ww.aiv-cdn.net\/gru-nitro\/live\/clients\/dash\/enc\/6otiglnptp\/out\/v1\/add7499679b0422cb6791f7701f95ecc\/cenc.mpd|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|902e5ec0e3d05e665daa32fc23f4f59e:7b2322a273843921a43e2c61dac7cae3\nSKY SPORTS F1 HD | https:\/\/chatgpt.hereisman.net\/playlist\/61789\/load-playlist-multi?&.m3u8|Referer=https:\/\/gooz.aapmains.net\nSportsCast FHD | https:\/\/live.kinescopecdn.net\/on-air\/5bf2c07e-3604-42cf-959a-67ed8914ffd5\/0400e58f-ee78-49df-8011-e7f15379000f\/master.m3u8\nHD SERVER | https:\/\/admin2.formaturamaxi.com.br\/f1.m3u8\nSD SERVER | http:\/\/193.47.62.44\/hls\/LOLOLOLO.m3u8|Referer=http:\/\/www.fawanews.sc\/|Origin=http:\/\/www.fawanews.sc|User-Agent=Mozilla\/5.0 (Linux; Android 15; motorola edge 50 fusion Build\/V2UUI35.39-21-7-5-1) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/154.0.8037.101 Mobile Safari\/537.36\nPTV SPORTS HD | https:\/\/live.msnetworks.net\/ptv-sports\/master.m3u8\nSKY F1 (ITALY) | https:\/\/g006-lin-it-cmaf-prd-ak.pcdn07.cssott02.com\/v~a-0-0_e~1791804090_s~35174801-9c9a-4ac6-8180-bcceaba6c98a_u~fe3b84cbbdf5bc565dd1012e5306ba8dc943c4ee57b1c5b2555a972552c5c85df5468f3aaf797d103da27a492f48c64a_l~70_x~743ee2be13010752947f25f2eda5b1b044b9c8690dcbb5f1493a82650dd39ca2\/nowitlin2\/Content\/CMAF_CTR_H1\/Live\/channel(GmNkZkEhHwZyLEqoafQKOFLW)\/master_2hr-all.mpd|1118d83348830358060d408a72f56f29:648378946f2f70f43af47ff9bf3e329b"
   }
 ]
