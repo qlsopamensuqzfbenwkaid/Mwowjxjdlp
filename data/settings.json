@@ -1,14 +1,14 @@
 {
-  "shareMessage": "Download Now SPRtix App  https://github.com/qlsopamensuqzfbenwkaid/sprtix-releases/releases/download/v4.9.3-build19-1/SPRtix.apk",
+  "shareMessage": "Download Now SPRtix App  https:\/\/github.com\/qlsopamensuqzfbenwkaid\/sprtix-releases\/releases\/download\/v4.9.3-build22-1\/SPRtix.apk",
   "updateMessage": "Hey 😊 Dear Sorry For Disturbing New Version Available Click For Download",
   "matchApiEnabled": "no",
   "matchApiRefresh": 20,
-  "matchApiUrls": "https://api.cricapi.com/v1/matches?apikey={{KEY}}&offset=0",
+  "matchApiUrls": "https:\/\/api.cricapi.com\/v1\/matches?apikey={{KEY}}&offset=0",
   "email": "sprtixliveapp@gmail.com",
-  "updateUrl": "https://github.com/qlsopamensuqzfbenwkaid/sprtix-releases/releases/download/v4.9.3-build19-1/SPRtix.apk",
+  "updateUrl": "https:\/\/github.com\/qlsopamensuqzfbenwkaid\/sprtix-releases\/releases\/download\/v4.9.3-build22-1\/SPRtix.apk",
   "matchNotifyEnabled": "yes",
   "matchNotifyLeadMin": 20,
   "eventSort": "manual",
   "apiKey": "www.sofascore.com",
-  "proxyUrl": "https://sprtix.i67785970.workers.dev"
+  "proxyUrl": "https:\/\/sprtix.i67785970.workers.dev"
 }
