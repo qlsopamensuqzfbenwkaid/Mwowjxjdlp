@@ -155,5 +155,20 @@
     "status": "auto",
     "hot": "no",
     "channels": "TNT SPORTS FHD | https:\/\/otte.cache.aiv-cdn.net\/bom-nitro\/live\/clients\/dash\/enc\/puehlftk5j\/out\/v1\/f7f0da1ee112481ca0024e6d4dd97f4a\/cenc.mpd|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|f3df7843080ae743bf865dc5fdf64c68:567c863bc12eb74788ea74888c042e1b\nFANCODE FHD | https:\/\/otte.cache.aiv-cdn.net\/iad-nitro\/live\/clients\/dash\/enc\/b3b3fkmrbl\/out\/v1\/1084d5c9a97a4c5b9f9554c88f486646\/cenc.mpd|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|82dfca238e8c4b430a3269db71965db9:a00b28caf4ac628e77a553d440c0ddca\nSKY SPORT MIX FHD | https:\/\/otte.cache.aiv-cdn.net\/iad-nitro\/live\/clients\/dash\/enc\/ttguqv2dus\/out\/v1\/10e708fa029549e8807c7a35f4740adf\/cenc.mpd|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|fa23a7c0d9c82f0c7b113506e202af8c:a883237ef30932b731f71aa59a0805c0\nSKY TOP EVENT FHD | https:\/\/otte.live.fly.ww.aiv-cdn.net\/iad-nitro\/live\/clients\/dash\/enc\/gjsukewpxp\/out\/v1\/ef14aacf858248839b9867eec5caf563\/cenc.mpd|User-Agent=Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/149.0.0.0 Safari\/537.36|368bd4ebe301406897324bc777650411:69d27c2c2b7de927d67aacc973259901\nMotoGP FHD | https:\/\/otte.cache.aiv-cdn.net\/bom-nitro\/live\/clients\/dash\/enc\/wjeweupwyc\/out\/v1\/8197c8e055c94a868623653ac55c10bf\/cenc.mpd|User-Agent=Mozilla\/5.0|e03f302ec4dabcccca82cc9f76731ec9:53ea1027d2bf2893a552cf15bc0366de\nFANCODE SD | https:\/\/abfjk4haaaaaaaamkitc5445rybm6.bia-cf.live.pv-cdn.net\/iad-nitro\/live\/clients\/dash-sd\/enc\/iwpchve3wl\/out\/v1\/946019f85dc64ae99ff9ce64a9727a62\/cenc-sd.mpd|286eb7dc538143790fa9913639531920:e3f5cb08d14d9e9c08438c673819540f\nSD SERVER | http:\/\/193.47.62.50\/hls\/HHHHRAAA.m3u8|Referer=http:\/\/www.fawanews.sc\/|Origin=http:\/\/www.fawanews.sc|User-Agent=Mozilla\/5.0 (Linux; Android 15; motorola edge 50 fusion Build\/V2UUI35.39-21-7-5-1) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/154.0.8037.101 Mobile Safari\/537.36"
+  },
+  {
+    "id": "imxcwum7yiyb",
+    "sport": "boxing",
+    "league": "Monday Night RAW",
+    "leagueLogo": "https:\/\/i.ibb.co\/4R6j8XK0\/WWE-Logo-svg.png",
+    "team1": "WWE RAW",
+    "team1Logo": "https:\/\/i.ibb.co\/Hmg2K3Q\/20260310-201809.png",
+    "team2": "WWE RAW",
+    "team2Logo": "https:\/\/i.ibb.co\/Hmg2K3Q\/20260310-201809.png",
+    "start": "2026-12-08T00:00:00.000Z",
+    "duration": "240",
+    "status": "auto",
+    "hot": "no",
+    "channels": "WWE RAW HD | https:\/\/chatgpt.hereisman.net\/playlist\/58315\/load-playlist?&.m3u8|Referer=https:\/\/gooz.aapmains.net\nWWE RAW HD+ | https:\/\/admin2.formaturamaxi.com.br\/wwe.m3u8\nSD SERVER | http:\/\/193.47.62.41\/hls\/TGGGAA.m3u8|Referer=http:\/\/www.fawanews.sc\/|Origin=http:\/\/www.fawanews.sc|User-Agent=Mozilla\/5.0 (Linux; Android 15; motorola edge 50 fusion Build\/V2UUI35.39-21-7-5-1) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/154.0.8037.101 Mobile Safari\/537.36\nWWE RAW ATL | https:\/\/admin2.formaturamaxi.com.br\/wwealt.m3u8"
   }
 ]
