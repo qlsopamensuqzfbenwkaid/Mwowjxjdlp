@@ -2,81 +2,93 @@
   {
     "id": "imwnui6b8b5c",
     "name": "United States",
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/images-4-mwp6rof5.png",
     "category": "English",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/images-4-mwp6rof5.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/UnitedStates_channels.html"
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/UnitedStates_channels.html",
+    "hidden": true
   },
   {
     "id": "imwosgqj6onn",
     "name": "United Kingdom",
+    "image": "https:\/\/i.ibb.co\/MyG2DFpR\/images-5.png",
     "category": "English",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/Unitedkingdom_channels.html",
-    "image": "https://i.ibb.co/MyG2DFpR/images-5.png"
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/Unitedkingdom_channels.html"
   },
   {
     "id": "imwozi48ewyh",
     "name": "Italy",
-    "image": "https://i.ibb.co/xKDnjTL2/Flag-of-Italy-Pantone-2006-svg.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/Italy_channels.html"
+    "image": "https:\/\/i.ibb.co\/xKDnjTL2\/Flag-of-Italy-Pantone-2006-svg.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/Italy_channels.html"
   },
   {
     "id": "imwozze45fxt",
     "name": "Brazil",
-    "image": "https://i.ibb.co/jkpjLj8q/Flag-Brazil.jpg",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/brazil_channels.html"
+    "image": "https:\/\/i.ibb.co\/jkpjLj8q\/Flag-Brazil.jpg",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/brazil_channels.html"
   },
   {
     "id": "imwp5wrryzsv",
     "name": "Canada",
-    "image": "https://i.ibb.co/wrRmPrSf/istockphoto-1204083088-170667a.jpg",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/canada_channels.html"
+    "image": "https:\/\/i.ibb.co\/wrRmPrSf\/istockphoto-1204083088-170667a.jpg",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/canada_channels.html"
   },
   {
     "id": "imwp65d96zsu",
     "name": "France",
-    "image": "https://i.ibb.co/27HfB8Tp/Flag-of-France-svg.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/france_channels.html"
+    "image": "https:\/\/i.ibb.co\/27HfB8Tp\/Flag-of-France-svg.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/france_channels.html"
   },
   {
     "id": "imwp6preup5w",
     "name": "Germany",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/images-6-mwp6plwt.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/germany_channels.html"
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/images-6-mwp6plwt.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/germany_channels.html"
   },
   {
     "id": "imwq7unth9fr",
     "name": "India",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/flag-of-india-svg-mwq7uhix.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/India_channels.html"
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/flag-of-india-svg-mwq7uhix.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/India_channels.html"
   },
   {
     "id": "imwq88kse9dh",
     "name": "Spain",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/images-8-mwq88ho4.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/spain_channels%20(1).html"
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/images-8-mwq88ho4.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/spain_channels%20(1).html"
   },
   {
     "id": "imwqi2ywevw1",
     "name": "Turkey",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/images-9-mwqi2spe.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/turkey_channels.html"
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/images-9-mwqi2spe.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/turkey_channels.html"
   },
   {
     "id": "imwqi9r4lblo",
     "name": "South Korea",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/images-10-mwqi9l2f.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/southkorea_channels.html"
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/images-10-mwqi9l2f.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/southkorea_channels.html"
   },
   {
     "id": "imwqj6licyaf",
     "name": "Saudi Arabia",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/flag-of-saudi-arabia-mwqj6av6.svg",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/saudiarabia_channels.html"
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/flag-of-saudi-arabia-mwqj6av6.svg",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/saudiarabia_channels.html"
   },
   {
     "id": "imwrz9t42lov",
     "name": "Russia",
-    "image": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/main/data/images/images-11-mwrz9icw.png",
-    "url": "https://raw.githubusercontent.com/qlsopamensuqzfbenwkaid/Mwowjxjdlp/refs/heads/main/russia_channels.html"
+    "image": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/main\/data\/images\/images-11-mwrz9icw.png",
+    "category": "WORLDWIDE",
+    "url": "https:\/\/raw.githubusercontent.com\/qlsopamensuqzfbenwkaid\/Mwowjxjdlp\/refs\/heads\/main\/russia_channels.html"
   }
 ]
