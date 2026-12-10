@@ -1,5 +1,5 @@
 {
-  "ticker": "Match not updating? Tap \"Clear Cache & Refresh\" below the Exit button when closing the app.",
+  "ticker": "New Update Available",
   "apiKey": "www.sofascore.com",
   "showApiMatches": "no",
   "matchApiEnabled": "no",
@@ -9,11 +9,10 @@
   "matchNotifyLeadMin": 20,
   "eventSort": "manual",
   "proxyUrl": "https:\/\/sprtix.i67785970.workers.dev",
-  "shareMessage": "Download Now SPRtix App  https:\/\/github.com\/qlsopamensuqzfbenwkaid\/sprtix-releases\/releases\/download\/v4.9.3-build22-1\/SPRtix.apk",
+  "shareMessage": "Download Now SPRtix App  https:\/\/github.com\/shwjsfshwusjh-cloud\/sprtix-latest-version\/releases\/download\/v5.0.1-build16-1\/SPRtix.apk",
   "telegram": "https:\/\/t.me\/preemiumapk",
-  "instagram": "https:\/\/www.instagram.com\/ishaullahbj?avpt=bmhsZDBkb3N2OTg4",
   "email": "sprtixliveapp@gmail.com",
   "latestVersion": "5.02",
-  "updateUrl": "https:\/\/github.com\/qlsopamensuqzfbenwkaid\/sprtix-releases\/releases\/download\/v4.9.3-build22-1\/SPRtix.apk",
+  "updateUrl": "https:\/\/github.com\/shwjsfshwusjh-cloud\/sprtix-latest-version\/releases\/download\/v5.0.1-build16-1\/SPRtix.apk",
   "updateMessage": "Hey 😊 Dear Sorry For Disturbing New Version Available Click For Download"
 }
